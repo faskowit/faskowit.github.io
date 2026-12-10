@@ -131,7 +131,9 @@ These files help Copilot agents understand project conventions, build requiremen
 
 ### Copilot Environment Setup
 
-A GitHub Actions workflow (`.github/workflows/copilot-setup-steps.yml`) automatically configures the Copilot environment with required dependencies (Ruby 3.3.5, Python 3.13, Node.js, ImageMagick, nbconvert) before agent execution.
+A GitHub Actions workflow (`.github/workflows/copilot-setup-steps.yml`) automatically configures the Copilot environment on Ubuntu 24.04 with required dependencies (the latest Ruby 3.3 patch release, Python 3.13, Node.js, ImageMagick, nbconvert) before agent execution.
+
+The site build and test workflows pin Ubuntu 24.04 so GitHub's automatic `ubuntu-latest` migrations do not change the operating system between runs. Upgrade the runner version deliberately after checking compatibility with the configured Ruby version and build tools.
 
 ### Important: Verify Agent Output
 
