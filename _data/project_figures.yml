@@ -1,0 +1,102 @@
+timing:
+  file: "assets/img/projects/connectivity-events.jpg"
+  width: 646
+  height: 301
+  alt: "Regional fMRI signals are combined into an edge time series, and a threshold identifies individual events and their durations."
+  figure: "Figure 1"
+  credit: "Faskowitz, Bandettini and González-Castillo (2026)"
+  copyright: "© 2026 The Authors"
+  title: "Mapping high-amplitude fMRI edge time series events across space and time"
+  source_url: "https://doi.org/10.1162/IMAG.a.1126"
+  figure_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12878659/#IMAG.a.1126-f1"
+  original_url: "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d6f4/12878659/b318f8971d97/IMAG.a.1126_fig1.jpg"
+  license_evidence: "https://direct.mit.edu/imag/article-pdf/doi/10.1162/IMAG.a.1126/2577316/imag.a.1126.pdf"
+  review_note: "Publisher PDF states CC BY 4.0. Figure 1 caption contains no separate third-party credit."
+  license: "CC BY 4.0"
+  license_url: "https://creativecommons.org/licenses/by/4.0/"
+  changes: "None. Original full JPEG; responsive display sizing only."
+  accessed: "2026-12-21"
+
+overlap:
+  file: "assets/img/projects/overlapping-brain-systems.jpg"
+  preview_crop: "panel-a"
+  preview_alt: "Colorful embedding of brain connections grouped by the functional systems they link."
+  preview_figure: "Figure 1A"
+  preview_changes: "cropped to panel A for preview"
+  width: 2908
+  height: 3964
+  alt: "Edge-community embedding, ten cortical community-membership maps, a cortical overlap entropy map, and comparisons across functional systems."
+  figure: "Figure 1"
+  credit: "Jo et al. (2021)"
+  copyright: "© 2021 The Author(s)"
+  authors: "Youngheun Jo, Farnaz Zamani Esfahlani, Joshua Faskowitz, Evgeny J. Chumin, Olaf Sporns and Richard F. Betzel"
+  title: "The diversity and multiplexity of edge communities within and between brain systems"
+  source_url: "https://doi.org/10.1016/j.celrep.2021.110032"
+  figure_url: "https://www.sciencedirect.com/science/article/pii/S221112472101514X#fig1"
+  original_url: "https://ars.els-cdn.com/content/image/1-s2.0-S221112472101514X-gr1_lrg.jpg"
+  license_evidence: "https://api.elsevier.com/content/article/pii/S221112472101514X"
+  license_evidence_additional: "https://api.crossref.org/works/10.1016/j.celrep.2021.110032"
+  caption_evidence: "https://www.researchgate.net/publication/356271320_The_diversity_and_multiplexity_of_edge_communities_within_and_between_brain_systems"
+  review_note: "Published PDF first page and publisher-deposited version-of-record metadata specify CC BY 4.0. Complete Figure 1 caption on published pages 2–3 has no adapted, reproduced, or separate third-party credit. Panel D shows ten cortical community-membership maps; panel E shows normalized entropy. These are new Midnight Scan Club analyses, not reused Nature panels."
+  license: "CC BY 4.0"
+  license_url: "https://creativecommons.org/licenses/by/4.0/"
+  changes: "Original publisher JPEG unchanged. Projects index displays a CSS crop of panel A; project page displays the full figure."
+  accessed: "2026-12-21"
+
+mesoscale:
+  file: "assets/img/projects/mesoscale-architecture.jpg"
+  width: 738
+  height: 319
+  alt: "Examples of networks, matrices, and block models illustrating modular, core-periphery, and other community arrangements."
+  figure: "Figure 1"
+  credit: "Faskowitz, Yan, Zuo and Sporns (2018)"
+  copyright: "© 2018 The Authors"
+  title: "Weighted Stochastic Block Models of the Human Connectome across the Life Span"
+  source_url: "https://doi.org/10.1038/s41598-018-31202-1"
+  figure_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115421/#Fig1"
+  original_url: "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/895d/6115421/edf1a158256f/41598_2018_31202_Fig1_HTML.jpg"
+  license_evidence: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6115421/"
+  review_note: "Article explicitly includes images under CC BY 4.0 unless credited otherwise. Figure 1 has no separate exclusion."
+  license: "CC BY 4.0"
+  license_url: "https://creativecommons.org/licenses/by/4.0/"
+  changes: "None. Original full JPEG; responsive display sizing only."
+  accessed: "2026-12-21"
+
+comparative:
+  file: "assets/img/projects/comparative-connectomics.jpg"
+  width: 4317
+  height: 3088
+  alt: "Matrices and summary plots comparing brain network distances within and between mammalian taxonomic orders."
+  figure: "Figure 2"
+  credit: "Faskowitz et al. (2023)"
+  copyright: "© 2023 Faskowitz, Puxeddu, van den Heuvel, Mišić, Yovel, Assaf, Betzel and Sporns"
+  title: "Connectome topology of mammalian brains and its relationship to taxonomy and phylogeny"
+  source_url: "https://doi.org/10.3389/fnins.2022.1044372"
+  figure_url: "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.1044372/full#F2"
+  original_url: "https://www.frontiersin.org/files/Articles/1044372/fnins-16-1044372-HTML/image_m/fnins-16-1044372-g002.jpg"
+  license_evidence: "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.1044372/full"
+  review_note: "Article is CC BY 4.0. Figure 2 contains the study's network-distance results with no separate third-party credit; animal silhouettes in other figures are not reused."
+  license: "CC BY 4.0"
+  license_url: "https://creativecommons.org/licenses/by/4.0/"
+  changes: "None. Original full JPEG; responsive display sizing only."
+  accessed: "2026-12-21"
+
+naturalistic:
+  file: "assets/img/projects/naturalistic-cognition.jpg"
+  width: 740
+  height: 404
+  alt: "Plots and brain maps showing regional activity around synchronous events at movie scene boundaries."
+  figure: "Figure 3"
+  credit: "Tanner et al. (2023)"
+  copyright: "© 2023 Massachusetts Institute of Technology"
+  authors: "Jacob C. Tanner, Joshua Faskowitz, Lisa Byrge, Daniel P. Kennedy and Richard F. Betzel"
+  title: "Synchronous high-amplitude co-fluctuations of functional brain networks during movie-watching"
+  source_url: "https://doi.org/10.1162/imag_a_00026"
+  figure_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219993/#f3"
+  original_url: "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/d58b/12219993/294be5d3c690/imag_a_00026_Fig3.jpg"
+  license_evidence: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12219993/"
+  review_note: "Article explicitly states CC BY 4.0. Figure 3 contains original analysis plots and brain maps, with no separate third-party credit. Movie stills in Figure 4 are not reused."
+  license: "CC BY 4.0"
+  license_url: "https://creativecommons.org/licenses/by/4.0/"
+  changes: "None. Original full JPEG; responsive display sizing only."
+  accessed: "2026-12-21"

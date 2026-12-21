@@ -1,0 +1,143 @@
+.research-section {
+  margin: 2rem 0 2.5rem;
+}
+
+.research-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.research-card {
+  background: var(--global-card-bg-color, var(--global-bg-color));
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.research-card-link {
+  color: var(--global-text-color);
+  display: block;
+  flex: 1;
+  text-decoration: none;
+}
+
+.research-card-link:hover,
+.research-card-link:focus-visible {
+  color: var(--global-text-color);
+  text-decoration: none;
+}
+
+.research-card-link:hover h3,
+.research-card-link:focus-visible h3 {
+  color: var(--global-theme-color);
+}
+
+.research-card-link:focus-visible {
+  outline: 3px solid var(--global-theme-color);
+  outline-offset: -3px;
+}
+
+.research-card-image {
+  align-items: center;
+  background: #fff;
+  display: flex;
+  height: 15rem;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.research-card-image img {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.research-card-preview-panel-a {
+  aspect-ratio: 1;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Show panel A from the original figure, retaining its cloud and legend. */
+.research-card-preview-panel-a img {
+  height: auto;
+  left: 0;
+  max-width: none;
+  position: absolute;
+  top: 0;
+  width: 140.7%;
+}
+
+.research-card-body {
+  padding: 1.25rem;
+}
+
+.research-card-body h3 {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+
+.research-card-body p {
+  margin: 0;
+}
+
+.research-card-body .research-card-status {
+  color: var(--global-theme-color);
+  font-size: 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.research-card-credit {
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0.8rem 1.25rem;
+}
+
+.research-card-wide .research-card-link {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.research-figure {
+  margin: 2rem 0;
+}
+
+.research-figure img {
+  background: #fff;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.35rem;
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.75rem;
+  width: auto;
+}
+
+.research-figure figcaption {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .research-grid,
+  .research-card-wide .research-card-link {
+    grid-template-columns: 1fr;
+  }
+
+  .research-card-image {
+    height: 13rem;
+  }
+}

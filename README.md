@@ -12,6 +12,7 @@ Built with [Jekyll](https://jekyllrb.com/) using the [al-folio](https://github.c
 - CV data: [`_data/cv.yml`](_data/cv.yml)
 - Publications: [`_bibliography/papers.bib`](_bibliography/papers.bib)
 - Projects: [`_projects/`](_projects/)
+- Project figure sources and reuse records: [`_data/project_figures.yml`](_data/project_figures.yml)
 - Notes: [`_posts/`](_posts/)
 - News: [`_news/`](_news/)
 - Repository cards: [`_data/repositories.yml`](_data/repositories.yml)
