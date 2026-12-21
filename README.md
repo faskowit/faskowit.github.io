@@ -11,6 +11,7 @@ Built with [Jekyll](https://jekyllrb.com/) using the [al-folio](https://github.c
 - About page: [`_pages/about.md`](_pages/about.md)
 - CV data: [`_data/cv.yml`](_data/cv.yml)
 - Publications: [`_bibliography/papers.bib`](_bibliography/papers.bib)
+- Selected publication previews and figure reuse records: [`_data/publication_previews.yml`](_data/publication_previews.yml); see [the preview guide](docs/PUBLICATION_PREVIEWS.md).
 - Projects: [`_projects/`](_projects/)
 - Project figure sources and reuse records: [`_data/project_figures.yml`](_data/project_figures.yml)
 - Notes: [`_posts/`](_posts/)

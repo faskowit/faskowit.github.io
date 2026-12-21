@@ -80,6 +80,46 @@ test("publication search filters entries, handles no matches, and clears", async
   await expect(visibleEntries).toHaveCount(initialCount);
 });
 
+test("selected publication figures load with credits and open in the image viewer", async ({ page }) => {
+  await preparePage(page);
+  await openPage(page, "/publications/");
+  const figures = page.locator(".publications img.preview");
+  await expect(figures).toHaveCount(11);
+  await expect(page.locator(".publication-preview-credit")).toHaveCount(11);
+  await expect(figures.first()).toHaveAttribute("loading", "lazy");
+  await figures.evaluateAll((images) => images.forEach((image) => (image.loading = "eager")));
+  await expect
+    .poll(() => figures.evaluateAll((images) => images.every((image) => image.complete && image.naturalWidth > 0 && image.alt.length > 30)))
+    .toBe(true);
+  expect(
+    await figures.evaluateAll((images) =>
+      images.every((image) => image.getBoundingClientRect().width <= image.closest(".abbr").getBoundingClientRect().width + 1)
+    ),
+    "Preview figures should fit their thumbnail columns"
+  ).toBe(true);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+    "Publication figures should not cause horizontal scrolling"
+  ).toBe(true);
+
+  const entries = page.locator("ol.bibliography > li");
+  const selected = entries.filter({ has: page.locator('[id="faskowitz2026mapping"]') });
+  await expect(selected.locator("img.preview")).toHaveCount(1);
+  await expect(selected.locator(".publication-preview-credit")).toContainText("CC BY 4.0");
+  const unselected = entries.filter({ has: page.locator('[id="zhan2015heritability"]') });
+  await expect(unselected).toHaveCount(1);
+  await expect(unselected.locator("img.preview")).toHaveCount(0);
+
+  const selectedFigure = selected.locator("img.preview");
+  await Promise.all([
+    selectedFigure.evaluate((image) => new Promise((resolve) => image.addEventListener("medium-zoom:opened", () => resolve(), { once: true }))),
+    selectedFigure.click(),
+  ]);
+  await expect(page.locator("img.medium-zoom-image--opened")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("img.medium-zoom-image--opened")).toHaveCount(0);
+});
+
 test("mobile navigation opens, closes, and links to real pages", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "Mobile navigation behavior");
   await preparePage(page);

@@ -237,7 +237,8 @@ exclude:
   - assets/img/11.jpg
   - assets/img/12.jpg
   - assets/img/prof_pic_color.png
-  - assets/img/publication_preview/
+  - assets/img/publication_preview/brownian-motion.gif
+  - assets/img/publication_preview/wave-mechanics.gif
   - assets/img/rhino.png
   - assets/img/template_error.png
   - assets/jupyter/

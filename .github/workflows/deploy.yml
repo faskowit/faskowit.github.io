@@ -87,6 +87,7 @@ jobs:
           # bibtex-ruby (used by Jekyll Scholar) does not accept disabled
           # entries written as percent-commented BibTeX blocks.
           grep -v '^[[:space:]]*%' authoritative-cv/bibliography/pubs.bib > _bibliography/papers.bib
+          # Jekyll's site preview hook joins local figure metadata after this sync.
           ruby bin/generate_coauthorship_data
       - name: Setup Python 🐍
         uses: actions/setup-python@v5

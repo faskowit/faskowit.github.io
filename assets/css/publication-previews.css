@@ -1,0 +1,13 @@
+.publications img.preview {
+  background: #fff;
+  height: auto;
+  max-width: 200px;
+  width: 100%;
+}
+
+.publication-preview-credit {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  margin-top: 0.35rem;
+}

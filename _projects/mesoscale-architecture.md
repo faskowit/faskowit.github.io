@@ -12,7 +12,7 @@ How should we parse a brain network into meaningful groups of regions? I like th
 
 My early graduate work on **weighted stochastic block models (WSBM)** explores this broader definition of community structure. These statistical models describe patterns of connections within and between groups, allowing us to examine modules alongside arrangements such as a connected core and its periphery.
 
-In our [human lifespan study](https://doi.org/10.1038/s41598-018-31202-1), WSBM communities were more symmetric across hemispheres and less spatially compact than communities found with modularity maximization. We also found age associations in connections between particular groups, especially involving prefrontal cortex. 
+In our [human lifespan study](https://doi.org/10.1038/s41598-018-31202-1), WSBM communities were more symmetric across hemispheres and less spatially compact than communities found with modularity maximization. We also found age associations in connections between particular groups, especially involving prefrontal cortex.
 
 Our [rat cortex study](https://doi.org/10.1007/s00429-019-01984-9) recovered plenty of modular organization, along with communities enriched in highly connected core regions. Networks generated from the block model also reproduced several features of the observed network more closely than the modular comparison. Looking across plausible partitions helped us see how a region's organizational role can depend on the particular grouping. This makes model variation something we can study, rather than just an inconvenience!
 

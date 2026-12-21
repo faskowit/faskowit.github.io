@@ -11,6 +11,7 @@ on:
       - "Gemfile.lock"
       - "_config.yml"
       - "_data/**"
+      - "_plugins/**"
       - "_pages/**"
       - "_posts/**"
       - "_projects/**"
@@ -29,6 +30,7 @@ on:
       - "Gemfile.lock"
       - "_config.yml"
       - "_data/**"
+      - "_plugins/**"
       - "_pages/**"
       - "_posts/**"
       - "_projects/**"
@@ -68,6 +70,9 @@ jobs:
 
       - name: Run style contract lint 🧷
         run: npm run lint:style-contract
+
+      - name: Check publication preview build wiring
+        run: bundle exec ruby test/publication_previews.rb
 
       - name: Install build prerequisites 🔧
         run: |
