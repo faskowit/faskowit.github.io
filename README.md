@@ -33,6 +33,37 @@ docker compose up
 
 If you are using the devcontainer or local Ruby setup, use the commands already configured for this repo.
 
+## Website Checks
+
+Playwright checks the current site's pages and interactions on desktop and mobile. Linux screenshots in [`test/visual/snapshots/`](test/visual/snapshots/) are the approved visual baselines. CI builds this site at `/`, applies deployment's CSS cleanup, and compares against those images. Browser checks use committed CV and publication data; deployment additionally refreshes those files from `mycv_rendercv`.
+
+For a quick local interaction check with Ruby and Node installed:
+
+```bash
+npm ci
+npx playwright install chromium webkit
+npm run test:visual
+```
+
+For the same screenshot environment as CI, build the site and run the pinned Linux browser image:
+
+```bash
+JEKYLL_ENV=production bundle exec jekyll build --baseurl ""
+npm install --global purgecss
+purgecss -c purgecss.config.js
+docker run --rm --init --ipc=host --platform linux/amd64 \
+  --volume "$PWD:/work" --volume /work/node_modules --workdir /work \
+  --env CI=1 --env STATIC_SITE=1 \
+  mcr.microsoft.com/playwright:v1.58.2-noble \
+  /bin/bash -lc 'npm ci && npm run test:visual'
+```
+
+After an intentional visual change, add `-- --update-snapshots` to `npm run test:visual` in that Docker command. Review the changed PNGs and commit them with the change. Keep the image version aligned with `package-lock.json`. Screenshot comparisons are skipped on macOS and Windows; CI never creates missing baselines automatically. Failed CI runs include the Playwright HTML report, image diffs and traces as downloadable artifacts.
+
+On an institutional network, the local browser image may also need that network's trusted CA installed to load CDN scripts and fonts. Resolve certificate errors before generating references; the font check rejects fallback-font screenshots.
+
+The **Lighthouse reports** workflow audits the published home, publications, coauthors and CV pages on mobile and desktop after a successful production deployment. It can also run manually from Actions. Scores are advisory; failed audits fail the job. HTML and JSON reports are downloadable artifacts, with no report commits or extra write token required.
+
 ## Notes
 
 - This repository is the source for the live website, not the upstream theme repository.

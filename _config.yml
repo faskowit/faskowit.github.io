@@ -215,6 +215,9 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
+  - test/
+  - test-results/
+  - playwright-report/
   - al-folio-upgrade-report.md
   # Starter/demo assets retained for archived examples and repository docs, but
   # omitted from the deployed site because no live page references them.

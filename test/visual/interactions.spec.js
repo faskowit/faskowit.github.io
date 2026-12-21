@@ -1,368 +1,212 @@
-const { test, expect } = require("@playwright/test");
-const { preparePage, stabilizeVisuals } = require("./helpers");
+const { test: base, expect } = require("@playwright/test");
+const { preparePage, stabilizeVisuals, openPage } = require("./helpers");
 
-test("publications Abs toggle opens and closes", async ({ page }) => {
-  await preparePage(page, "light");
-  await page.goto("/al-folio/publications/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const absButton = page.getByRole("button", { name: "Abs" }).first();
-  await expect(absButton).toBeVisible();
-
-  const panel = page.locator(".abstract.hidden").first();
-  await absButton.click();
-  await expect(panel).toHaveClass(/open/);
-
-  await absButton.click();
-  await expect(panel).not.toHaveClass(/open/);
+const test = base.extend({
+  runtimeErrors: [
+    async ({ page }, use) => {
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await use(errors);
+      expect(errors, "Pages should not emit uncaught JavaScript errors").toEqual([]);
+    },
+    { auto: true },
+  ],
 });
 
-test("publication popover works without bootstrap compat runtime", async ({ page }) => {
-  await preparePage(page, "light");
-  await page.goto("/al-folio/publications/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
+const corePages = [
+  { path: "/", heading: /Josh(?:ua)? Faskowitz/, content: "Section on Functional Imaging Methods" },
+  { path: "/notes/", heading: "notes", content: "brain networks as objects to think with" },
+  { path: "/publications/", heading: "publications", content: "Mapping high-amplitude fMRI edge time series events across space and time" },
+  { path: "/projects/", heading: "projects", content: "dynamic functional connectivity" },
+  { path: "/projects/dynamic-functional-connectivity/", heading: "dynamic functional connectivity", content: "edge time series" },
+  { path: "/repositories/", heading: "repositories", content: "GitHub Repositories" },
+  { path: "/cv/", heading: "CV", content: "Download the current CV (PDF)" },
+  { path: "/coauthors/", heading: "coauthors", content: "my bibliography" },
+];
 
-  const popoverTrigger = page.locator('[data-toggle="popover"]').first();
-  test.skip((await popoverTrigger.count()) === 0, "no popover trigger found in fixture data");
+for (const { path, heading, content } of corePages) {
+  test(`real site page loads: ${path}`, async ({ page }) => {
+    await preparePage(page);
+    await openPage(page, path);
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { name: heading, level: 1, exact: typeof heading === "string" })).toBeVisible();
+    await expect(main).toContainText(content);
+  });
+}
 
-  await popoverTrigger.hover();
-  await expect(page.locator(".af-popover")).toBeVisible();
+test("notes links open the site's published articles", async ({ page }) => {
+  await preparePage(page);
+  await openPage(page, "/notes/");
+  const posts = [
+    { title: "hire me!", path: "/notes/2026/hire-me/", content: "My research in a nutshell" },
+    {
+      title: "brain networks as objects to think with",
+      path: "/notes/2026/brain-networks-as-objects-to-think-with/",
+      content: "The model is not the system",
+    },
+  ];
+  for (const post of posts) {
+    const link = page.getByRole("main").getByRole("link", { name: post.title, exact: true });
+    await expect(link).toHaveAttribute("href", post.path);
+    const [response] = await Promise.all([page.waitForNavigation({ waitUntil: "load" }), link.click()]);
+    expect(response.status(), `${post.path} should return HTTP 200`).toBe(200);
+    await expect(page).toHaveURL(new RegExp(`${post.path}$`));
+    await expect(page.getByRole("main").getByRole("heading", { level: 1, name: post.title, exact: true })).toBeVisible();
+    await expect(page.getByRole("main")).toContainText(post.content);
+    await openPage(page, "/notes/");
+  }
 });
 
-test("mobile navbar can expand/collapse", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "mobile", "mobile-only navigation behavior");
+test("publication search filters entries, handles no matches, and clears", async ({ page }) => {
+  await preparePage(page);
+  await openPage(page, "/publications/");
+  const search = page.getByPlaceholder("Type to filter", { exact: true });
+  const allEntries = page.locator("ol.bibliography > li");
+  const visibleEntries = page.locator("ol.bibliography > li:visible");
+  const initialCount = await allEntries.count();
+  expect(initialCount).toBeGreaterThan(1);
+  await expect(visibleEntries).toHaveCount(initialCount);
 
-  await preparePage(page, "light");
-  await page.goto("/al-folio/", { waitUntil: "networkidle" });
+  await search.fill("Mapping high-amplitude fMRI edge time series events across space and time");
+  await expect(visibleEntries).toHaveCount(1);
+  await expect(visibleEntries).toContainText("Mapping high-amplitude fMRI edge time series events across space and time");
+  await search.fill("no-such-publication-visual-test");
+  await expect(visibleEntries).toHaveCount(0);
+  await search.clear();
+  await expect(visibleEntries).toHaveCount(initialCount);
+});
 
-  const toggle = page.locator(".navbar-toggler").first();
-  await expect(toggle).toBeVisible();
-
-  const nav = page.locator(".navbar-collapse").first();
+test("mobile navigation opens, closes, and links to real pages", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "Mobile navigation behavior");
+  await preparePage(page);
+  await openPage(page, "/");
+  const toggle = page.getByRole("button", { name: "Toggle navigation", exact: true });
+  const menu = page.locator("#navbarNav");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(menu).toBeHidden();
   await toggle.click();
-  await expect(nav).toHaveClass(/show/);
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(menu).toBeVisible();
 
+  for (const [name, path] of [
+    ["about", "/"],
+    ["notes", /^\/notes\/(?:index\.html)?$/],
+    ["publications", "/publications/"],
+    ["coauthors", "/coauthors/"],
+    ["projects", "/projects/"],
+    ["repositories", "/repositories/"],
+    ["CV", "/cv/"],
+  ]) {
+    const link = menu.getByRole("link", { name: new RegExp(`^${name}(?:\\s*\\(current\\))?$`, "i") });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", path);
+  }
   await toggle.click();
-  await expect(nav).not.toHaveClass(/show/);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(menu).toBeHidden();
+  await toggle.click();
+  await menu.getByRole("link", { name: "publications", exact: true }).click();
+  await expect(page).toHaveURL(/\/publications\/$/);
+  await expect(page.getByRole("main").getByRole("heading", { name: "publications", level: 1 })).toBeVisible();
 });
 
-test("repositories page renders external stat cards with deterministic fixtures", async ({ page }) => {
+test("theme choice persists across navigation and reload", async ({ page }, testInfo) => {
   await preparePage(page, "light");
-  await page.goto("/al-folio/repositories/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const repoImages = page.locator('img[src*="github-readme-stats"], img[src*="github-profile-trophy"]');
-  await expect(repoImages.first()).toBeVisible();
-
-  const renderedCount = await repoImages.evaluateAll((images) => images.filter((img) => img.complete && img.naturalWidth > 0).length);
-  expect(renderedCount).toBeGreaterThan(0);
+  await openPage(page, "/");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "light");
+  if (testInfo.project.name === "mobile") {
+    await page.getByRole("button", { name: "Toggle navigation", exact: true }).click();
+  }
+  await page.getByRole("button", { name: "Change color theme", exact: true }).click();
+  await expect(html).toHaveAttribute("data-theme-setting", "dark");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("theme"))).toBe("dark");
+  await openPage(page, "/projects/");
+  await expect(html).toHaveAttribute("data-theme-setting", "dark");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.reload({ waitUntil: "load" });
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("theme"))).toBe("dark");
 });
 
-test("blog pagination uses core Tailwind-native styling contract", async ({ page }) => {
-  await preparePage(page, "light");
-  await page.goto("/al-folio/blog/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const pagination = page.locator(".af-pagination");
-  await expect(pagination.first()).toBeVisible();
-
-  const pageLink = page.locator(".af-page-link").first();
-  await expect(pageLink).toBeVisible();
-
-  const styles = await pageLink.evaluate((node) => {
-    const computed = window.getComputedStyle(node);
-    return {
-      borderTopWidth: computed.borderTopWidth,
-      backgroundColor: computed.backgroundColor,
-      paddingTop: computed.paddingTop,
-      paddingLeft: computed.paddingLeft,
-    };
-  });
-
-  expect(styles.borderTopWidth).not.toBe("0px");
-  expect(styles.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
-  expect(styles.paddingTop).not.toBe("0px");
-  expect(styles.paddingLeft).not.toBe("0px");
+test("CV download serves a PDF and the embedded viewer uses the same file", async ({ page }) => {
+  await preparePage(page);
+  await openPage(page, "/cv/");
+  const pdfPath = "/assets/pdf/Joshua_Faskowitz_CV.pdf";
+  await expect(page.getByRole("link", { name: "Download the current CV (PDF)", exact: true })).toHaveAttribute("href", pdfPath);
+  await expect(page.locator('iframe[title="Joshua Faskowitz curriculum vitae"]')).toHaveAttribute("src", pdfPath);
+  const response = await page.request.get(pdfPath);
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toMatch(/application\/pdf/i);
+  const bytes = await response.body();
+  expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
 });
 
-test("navbar menu stays right-aligned on desktop pages", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "desktop-only alignment contract");
-
-  await preparePage(page, "light");
-  await page.goto("/al-folio/", { waitUntil: "networkidle" });
+test("coauthor selection reveals shared papers and toggles off", async ({ page }) => {
+  await preparePage(page);
+  await openPage(page, "/coauthors/");
   await stabilizeVisuals(page);
-
-  const alignment = await page.evaluate(() => {
-    const container = document.querySelector("#navbar .container");
-    const menu = document.querySelector("#navbarNav .navbar-menu-list");
-    if (!container || !menu) {
-      return null;
-    }
-    const containerBox = container.getBoundingClientRect();
-    const menuBox = menu.getBoundingClientRect();
-    return {
-      containerRight: containerBox.right,
-      menuRight: menuBox.right,
-    };
-  });
-
-  expect(alignment).not.toBeNull();
-  expect(Math.abs(alignment.menuRight - alignment.containerRight)).toBeLessThanOrEqual(24);
-});
-
-test("navbar search button opens modal and toggle buttons use pointer cursor", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "navbar search/theme controls are collapsed under mobile menu");
-
-  await preparePage(page, "light");
-  await page.goto("/al-folio/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  await page.evaluate(() => {
-    const ninjaKeys = document.querySelector("ninja-keys");
-    if (!ninjaKeys || typeof ninjaKeys.open !== "function") {
-      return;
-    }
-    ninjaKeys.__openCalled = false;
-    const originalOpen = ninjaKeys.open.bind(ninjaKeys);
-    ninjaKeys.open = () => {
-      ninjaKeys.__openCalled = true;
-      return originalOpen();
-    };
-  });
-
-  await page.click("#search-toggle");
-  const modalOpened = await page.evaluate(() => Boolean(document.querySelector("ninja-keys")?.__openCalled));
-  expect(modalOpened).toBeTruthy();
-
-  const searchCursor = await page.locator("#search-toggle").evaluate((el) => window.getComputedStyle(el).cursor);
-  const themeCursor = await page.locator("#light-toggle").evaluate((el) => window.getComputedStyle(el).cursor);
-  expect(searchCursor).toBe("pointer");
-  expect(themeCursor).toBe("pointer");
-});
-
-test("related posts are wrapped in a valid list", async ({ page }) => {
-  await preparePage(page, "light");
-  await page.goto("/al-folio/blog/2023/tables/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const heading = page.getByRole("heading", { name: "Enjoy Reading This Article?" });
-  await expect(heading).toBeVisible();
-
-  const relatedList = heading.locator("xpath=following::ul[1]");
-  await expect(relatedList).toBeVisible();
-  await expect(relatedList.locator("li").first()).toBeVisible();
-
-  const relatedLinkWeight = await relatedList
-    .locator("a")
-    .first()
-    .evaluate((el) => Number.parseInt(window.getComputedStyle(el).fontWeight, 10) || 400);
-  expect(relatedLinkWeight).toBeLessThanOrEqual(400);
-});
-
-test("inline code uses compact normal-weight typography", async ({ page }) => {
-  await preparePage(page, "light");
-  await page.goto("/al-folio/blog/2023/sidebar-table-of-contents/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const inlineCodeStyle = await page.evaluate(() => {
-    const candidate = Array.from(document.querySelectorAll("main code, [role='main'] code")).find((el) => !el.closest("pre"));
-    if (!candidate) {
-      return null;
-    }
-    const computed = window.getComputedStyle(candidate);
-    const numericWeight = Number.parseInt(computed.fontWeight, 10);
-    return {
-      fontSize: Number.parseFloat(computed.fontSize),
-      fontWeight: Number.isNaN(numericWeight) ? (computed.fontWeight === "bold" ? 700 : 400) : numericWeight,
-    };
-  });
-
-  expect(inlineCodeStyle).not.toBeNull();
-  expect(inlineCodeStyle.fontSize).toBeLessThan(16);
-  expect(inlineCodeStyle.fontWeight).toBeLessThanOrEqual(400);
-});
-
-test("project cards hover with upward lift animation", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "hover-specific assertion is desktop-only");
-
-  await preparePage(page, "light");
-  await page.goto("/al-folio/projects/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const card = page.locator(".projects .hoverable").first();
-  await expect(card).toBeVisible();
-
-  const before = await card.boundingBox();
-  await card.hover();
-  await page.waitForTimeout(150);
-  const after = await card.boundingBox();
-
-  expect(before).not.toBeNull();
-  expect(after).not.toBeNull();
-  expect(after.y).toBeLessThan(before.y);
-});
-
-test("teaching calendar toggle has pointer cursor and toggles calendar visibility", async ({ page }) => {
-  await preparePage(page, "light");
-  await page.goto("/al-folio/teaching/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const button = page.locator("#calendar-toggle-btn");
-  await expect(button).toBeVisible();
-
-  const buttonStyles = await button.evaluate((el) => {
-    const computed = window.getComputedStyle(el);
-    return { cursor: computed.cursor, fontSize: computed.fontSize };
-  });
-  expect(buttonStyles.cursor).toBe("pointer");
-  expect(Number.parseFloat(buttonStyles.fontSize)).toBeGreaterThan(12);
-
-  await button.click();
-  await expect(page.locator("#calendar-container")).toBeVisible();
-  await expect(button).toContainText("Hide Calendar");
-});
-
-test("toc sidebar renders with tocbot styling and data-toc-text label", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name === "mobile", "TOC sidebar is hidden on mobile viewport");
-
-  await preparePage(page, "light");
-  await page.goto("/al-folio/blog/2023/sidebar-table-of-contents/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const tocSidebar = page.locator("#toc-sidebar");
-  const tocLinks = tocSidebar.locator(".toc-link");
-  await expect.poll(async () => tocLinks.count()).toBeGreaterThan(0);
-  await expect(tocSidebar.getByText("Customizing")).toHaveCount(1);
-
-  const firstLink = tocLinks.first();
-  await firstLink.hover();
-  const tocDecor = await firstLink.evaluate((el) => {
-    const linkStyle = window.getComputedStyle(el);
-    const listBorders = Array.from(document.querySelectorAll("#toc-sidebar .toc-list")).map((list) => window.getComputedStyle(list).borderLeftWidth);
-    return {
-      linkBorderLeftWidth: linkStyle.borderLeftWidth,
-      listBorders,
-    };
-  });
-  expect(tocDecor.linkBorderLeftWidth).toBe("0px");
-  expect(tocDecor.listBorders.every((value) => value === "0px")).toBeTruthy();
-
-  await page.getByRole("heading", { name: "Customizing Your Table of Contents" }).scrollIntoViewIfNeeded();
-  await expect.poll(async () => tocSidebar.locator(".toc-link.is-active-link").count()).toBeGreaterThan(0);
-
-  const activeDecor = await tocSidebar
-    .locator(".toc-link.is-active-link")
-    .first()
-    .evaluate((el) => {
-      const activeStyle = window.getComputedStyle(el);
-      const activeMarkerStyle = window.getComputedStyle(el, "::before");
-      return {
-        activeColor: activeStyle.color,
-        markerColor: activeMarkerStyle.backgroundColor,
-      };
-    });
-  expect(activeDecor.markerColor).toBe(activeDecor.activeColor);
-});
-
-test("tailwind table engine provides search, pagination, and sorting in pretty tables", async ({ page }) => {
-  await preparePage(page, "light");
-  await page.goto("/al-folio/blog/2023/tables/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const interactiveTable = page.locator('table[data-search="true"]');
-  await expect(interactiveTable).toBeVisible();
-  await expect(interactiveTable).toHaveClass(/af-table-enhanced/);
-
-  const searchInput = page.locator(".af-table-search").first();
-  await expect(searchInput).toBeVisible();
-  await searchInput.fill("Item 19");
-  await expect(interactiveTable.locator("tbody tr")).toHaveCount(1);
-
-  await searchInput.fill("");
-  const sortableHeader = interactiveTable.locator('thead th[data-field="id"]');
-  await sortableHeader.click();
-  await sortableHeader.click();
-  await expect(interactiveTable.locator("tbody tr").first().locator("td").nth(1)).toHaveText("20");
-});
-
-test("lightbox galleries open in-page modal instead of navigating away", async ({ page }) => {
-  await preparePage(page, "light");
-  await page.goto("/al-folio/blog/2024/photo-gallery/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const firstLightboxLink = page.locator("a[data-lightbox]").first();
-  const firstHref = await firstLightboxLink.getAttribute("href");
-  await firstLightboxLink.click();
-
-  const overlay = page.locator(".al-lightbox-overlay");
-  await expect(overlay).toHaveClass(/is-open/);
-  await expect(page.locator(".al-lightbox-image")).toHaveAttribute("src", firstHref);
-
-  const firstImageSrc = await page.locator(".al-lightbox-image").getAttribute("src");
-  await page.locator(".al-lightbox-next").click();
-  await expect(page.locator(".al-lightbox-image")).not.toHaveAttribute("src", firstImageSrc);
-
-  await page.keyboard.press("Escape");
-  await expect(overlay).not.toHaveClass(/is-open/);
-});
-
-test("co-authorship node selection labels neighbors and toggles off on second click", async ({ page }) => {
-  await preparePage(page, "light");
-  await page.goto("/al-folio/coauthors/", { waitUntil: "networkidle" });
-  await stabilizeVisuals(page);
-
-  const nodes = page.locator("#coauthorship-network circle");
-  await expect.poll(async () => nodes.count()).toBeGreaterThan(1);
-
-  const permanentLabels = page.locator(".coauthor-labels text");
+  const network = page.getByRole("img", { name: "Interactive co-authorship network", exact: true });
+  const nodes = network.locator("circle");
+  await expect.poll(() => nodes.count()).toBeGreaterThan(1);
+  const permanentLabels = network.locator(".coauthor-labels text");
   const permanentLabelCount = await permanentLabels.count();
-  const candidateIndex = await page.locator("#coauthorship-network svg").evaluate((svg) => {
-    const permanentlyLabeledIds = new Set(Array.from(svg.querySelectorAll(".coauthor-labels text"), (label) => label.__data__.id));
+  const candidate = await network.locator("svg").evaluate((svg) => {
+    const labeledIds = new Set(Array.from(svg.querySelectorAll(".coauthor-labels text"), (label) => label.__data__.id));
     const circles = Array.from(svg.querySelectorAll("circle"));
     const links = Array.from(svg.querySelectorAll("line"), (line) => line.__data__);
-    return circles.findIndex((circle) => {
+    const index = circles.findIndex((circle) => {
       const id = circle.__data__.id;
       return links.some((link) => {
-        const neighborId = link.source.id === id ? link.target.id : link.target.id === id ? link.source.id : null;
-        return neighborId && !permanentlyLabeledIds.has(neighborId);
+        const neighbor = link.source.id === id ? link.target.id : link.target.id === id ? link.source.id : null;
+        return neighbor && !labeledIds.has(neighbor);
       });
     });
+    return { index, name: circles[index]?.__data__.name };
   });
-  expect(candidateIndex).toBeGreaterThanOrEqual(0);
-
-  const node = nodes.nth(candidateIndex);
+  expect(candidate.index).toBeGreaterThanOrEqual(0);
+  const node = nodes.nth(candidate.index);
   const details = page.locator("#network-details");
-  await node.click();
-  await expect(details).not.toHaveText("Select an author to see shared papers.");
-  await expect(page.locator('#coauthorship-network line[stroke-opacity="0.75"]').first()).toBeAttached();
-  await expect.poll(async () => page.locator(".coauthor-neighbor-labels text").count()).toBeGreaterThan(0);
-
-  await node.click();
+  await node.click({ force: true });
+  await expect(details.locator("strong")).toContainText(candidate.name);
+  await expect.poll(() => details.getByRole("listitem").count()).toBeGreaterThan(0);
+  await expect.poll(() => network.locator(".coauthor-neighbor-labels text").count()).toBeGreaterThan(0);
+  await expect(network.locator('line[stroke-opacity="0.75"]').first()).toBeAttached();
+  await node.click({ force: true });
   await expect(details).toHaveText("Select an author to see shared papers.");
-  await expect(page.locator('#coauthorship-network circle:not([opacity="1"])')).toHaveCount(0);
-  await expect(page.locator('#coauthorship-network line:not([stroke-opacity="0.18"])')).toHaveCount(0);
-  await expect(page.locator(".coauthor-selected-label text")).toHaveText("");
-  await expect(page.locator(".coauthor-neighbor-labels text")).toHaveCount(0);
+  await expect(network.locator('circle:not([opacity="1"])')).toHaveCount(0);
+  await expect(network.locator('line:not([stroke-opacity="0.18"])')).toHaveCount(0);
+  await expect(network.locator(".coauthor-selected-label text")).toHaveText("");
+  await expect(network.locator(".coauthor-neighbor-labels text")).toHaveCount(0);
   await expect(permanentLabels).toHaveCount(permanentLabelCount);
 });
 
-test("core pages no longer emit jQuery-style runtime errors", async ({ page }) => {
-  const failures = [];
-  page.on("pageerror", (error) => failures.push(error.message));
-  page.on("console", (message) => {
-    if (message.type() === "error") {
-      failures.push(message.text());
-    }
-  });
-
-  await preparePage(page, "light");
-  const pages = ["/al-folio/", "/al-folio/projects/", "/al-folio/blog/2024/photo-gallery/", "/al-folio/blog/2023/tables/"];
-
-  for (const target of pages) {
-    await page.goto(target, { waitUntil: "networkidle" });
-    await stabilizeVisuals(page);
-  }
-
-  const jqueryFailures = failures.filter((message) => /\$\s*is not defined|lightbox/i.test(message));
-  expect(jqueryFailures).toEqual([]);
+test("coauthor threshold filters collaborations and reset restores the network", async ({ page }) => {
+  await preparePage(page);
+  await openPage(page, "/coauthors/");
+  const network = page.getByRole("img", { name: "Interactive co-authorship network", exact: true });
+  const slider = page.getByRole("slider", { name: /Show collaborations with at least/ });
+  const nodes = network.locator("circle");
+  const links = network.locator("line");
+  await expect.poll(() => nodes.count()).toBeGreaterThan(1);
+  const initialNodeCount = await nodes.count();
+  const initialLinkCount = await links.count();
+  const max = await slider.getAttribute("max");
+  const expectedLinks = await page.locator("#coauthorship-data").evaluate((script, threshold) => {
+    return JSON.parse(script.textContent).links.filter((link) => link.weight >= Number(threshold)).length;
+  }, max);
+  await slider.focus();
+  await slider.press("End");
+  await expect(slider).toHaveValue(max);
+  await expect(page.locator("#minimum-output")).toHaveText(max);
+  await expect(links).toHaveCount(expectedLinks);
+  expect(expectedLinks).toBeLessThan(initialLinkCount);
+  await expect(page.locator("#network-summary")).toContainText(`${expectedLinks} collaborations`);
+  await page.getByRole("button", { name: "Reset view", exact: true }).click();
+  await expect(slider).toHaveValue("2");
+  await expect(page.locator("#minimum-output")).toHaveText("2");
+  await expect(nodes).toHaveCount(initialNodeCount);
+  await expect(links).toHaveCount(initialLinkCount);
+  await expect(page.locator("#network-details")).toHaveText("Select an author to see shared papers.");
 });

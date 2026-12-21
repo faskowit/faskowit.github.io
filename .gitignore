@@ -14,5 +14,6 @@ al-folio-upgrade-report.md
 node_modules/
 output/playwright/
 test-results/
+playwright-report/
 vendor
 *bk

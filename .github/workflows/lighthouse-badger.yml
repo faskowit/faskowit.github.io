@@ -1,62 +1,103 @@
-# Lighthouse-Badger-Easy | GitHub Action Workflow
-#
-# Description: Generates, adds & updates manually/automatically Lighthouse badges & reports from one/multiple input URL(s) to the current repository & main branch with minimal settings
-# Author: Sitdisch
-# Source: https://github.com/myactionway/lighthouse-badger-workflows
-# License: MIT
-# Copyright (c) 2021 Sitdisch
+name: Lighthouse reports
 
-name: "Lighthouse Badger"
-
-########################################################################
-# DEFINE YOUR INPUTS AND TRIGGERS IN THE FOLLOWING
-########################################################################
-
-# INPUTS as Secrets (env) for not manually triggered workflows
-env:
-  URLS: https://alshedivat.github.io/al-folio/
-  # If any of the following env is blank, a default value is used instead
-  REPO_BRANCH: "${{ github.repository }} master" # target repository & branch e.g. 'dummy/mytargetrepo main'
-  MOBILE_LIGHTHOUSE_PARAMS: "--only-categories=performance,accessibility,best-practices,seo --throttling.cpuSlowdownMultiplier=2"
-  DESKTOP_LIGHTHOUSE_PARAMS: "--only-categories=performance,accessibility,best-practices,seo --preset=desktop --throttling.cpuSlowdownMultiplier=1"
-
-# TRIGGERS
 on:
-  page_build:
-  # schedule: # Check your schedule here => https://crontab.guru/
-  #   - cron: '55 23 * * 0' # e.g. every Sunday at 23:55
-  #
-  # THAT'S IT; YOU'RE DONE;
+  workflow_run:
+    workflows: [Deploy site]
+    types: [completed]
+    branches: [main, master]
   workflow_dispatch:
 
-########################################################################
-# THAT'S IT; YOU DON'T HAVE TO DEFINE ANYTHING IN THE FOLLOWING
-########################################################################
+permissions:
+  contents: read
 
 jobs:
-  lighthouse-badger-easy:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
+  lighthouse:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [mobile, desktop]
     steps:
-      - name: Preparatory Tasks
-        run: |
-          REPOSITORY=`expr "${{ env.REPO_BRANCH }}" : "\([^ ]*\)"`
-          BRANCH=`expr "${{ env.REPO_BRANCH }}" : ".* \([^ ]*\)"`
-          echo "REPOSITORY=$REPOSITORY" >> $GITHUB_ENV
-          echo "BRANCH=$BRANCH" >> $GITHUB_ENV
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: stable
+
+      - name: Install Lighthouse
+        run: npm install --global lighthouse@13.9.1
+
+      - name: Audit live site
         env:
-          REPO_BRANCH: ${{ env.REPO_BRANCH }}
-      - uses: actions/checkout@v4
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          LIGHTHOUSE_PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          mkdir -p lighthouse-reports
+          profile_flags=()
+          if [ "$LIGHTHOUSE_PROFILE" = desktop ]; then
+            profile_flags+=(--preset=desktop)
+          fi
+          for page in home publications coauthors cv; do
+            route="/$page/"
+            if [ "$page" = home ]; then
+              route=/
+            fi
+            url="https://faskowit.github.io$route"
+            curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors --output /dev/null "$url"
+            lighthouse "$url" \
+              --chrome-flags="--headless --no-sandbox" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --output=html --output=json \
+              --output-path="lighthouse-reports/$page-$LIGHTHOUSE_PROFILE" \
+              "${profile_flags[@]}"
+          done
+
+      - name: Summarize scores and check audit execution
+        env:
+          LIGHTHOUSE_PROFILE: ${{ matrix.profile }}
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const files = fs.readdirSync("lighthouse-reports").filter((file) => file.endsWith(".json"));
+          if (files.length !== 4) throw new Error("Expected four Lighthouse JSON reports.");
+          const rows = [
+            `### Lighthouse: ${process.env.LIGHTHOUSE_PROFILE}`,
+            "",
+            "Scores are advisory. Reports audit the currently published site.",
+            "",
+            "| Page | Performance | Accessibility | Best practices | SEO |",
+            "| --- | ---: | ---: | ---: | ---: |",
+          ];
+          for (const file of files.sort()) {
+            const report = JSON.parse(fs.readFileSync(path.join("lighthouse-reports", file), "utf8"));
+            if (report.runtimeError) throw new Error(`${file}: ${report.runtimeError.message}`);
+            const scores = ["performance", "accessibility", "best-practices", "seo"].map((key) => {
+              const score = report.categories[key]?.score;
+              if (typeof score !== "number") throw new Error(`${file}: missing ${key} score`);
+              return Math.round(score * 100);
+            });
+            rows.push(`| ${new URL(report.finalDisplayedUrl || report.finalUrl).pathname} | ${scores.join(" | ")} |`);
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${rows.join("\n")}\n`);
+          NODE
+
+      - name: Upload Lighthouse HTML and JSON reports
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          repository: ${{ env.REPOSITORY }}
-          token: ${{ secrets.LIGHTHOUSE_BADGER_TOKEN }}
-          ref: ${{ env.BRANCH }}
-      - uses: actions/checkout@v4
-        with:
-          repository: "myactionway/lighthouse-badges"
-          path: temp_lighthouse_badges_nested
-      - uses: myactionway/lighthouse-badger-action@v2.2
-        with:
-          urls: ${{ env.URLS }}
-          mobile_lighthouse_params: ${{ env.MOBILE_LIGHTHOUSE_PARAMS }}
-          desktop_lighthouse_params: ${{ env.DESKTOP_LIGHTHOUSE_PARAMS }}
+          name: lighthouse-${{ matrix.profile }}
+          path: lighthouse-reports/
+          if-no-files-found: ignore
+          retention-days: 14
