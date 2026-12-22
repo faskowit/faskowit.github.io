@@ -334,3 +334,937 @@ faskowitz2026mapping:
     without upscaling. A higher-resolution original could not be retrieved from the public sources reviewed; this archive image is retained without upscaling.
   accessed: "2026-12-21"
   sha256: b71ceac31aa80ebc024aeab5cae2ae83664c01967d7dbf6aa5f3f3baf5f5a081
+
+jo2021diversity:
+  file: edge-community-diversity-figure-1.jpg
+  width: 2908
+  height: 3964
+  alt: Edge-community embedding, ten cortical community-membership maps, a cortical
+    overlap entropy map, and comparisons across functional systems.
+  figure: Figure 1
+  credit: Jo et al. (2021)
+  copyright: "© 2021 The Author(s)"
+  authors: Youngheun Jo, Farnaz Zamani Esfahlani, Joshua Faskowitz, Evgeny J. Chumin,
+    Olaf Sporns and Richard F. Betzel
+  title: The diversity and multiplexity of edge communities within and between brain
+    systems
+  source_url: https://doi.org/10.1016/j.celrep.2021.110032
+  figure_url: https://www.sciencedirect.com/science/article/pii/S221112472101514X#fig1
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S221112472101514X-gr1_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/pii/S221112472101514X
+  license_evidence_additional: https://api.crossref.org/works/10.1016/j.celrep.2021.110032
+  caption_evidence: https://www.researchgate.net/publication/356271320_The_diversity_and_multiplexity_of_edge_communities_within_and_between_brain_systems
+  review_note: Published PDF first page and publisher-deposited version-of-record
+    metadata specify CC BY 4.0. Complete Figure 1 caption on published pages 2–3 has
+    no adapted, reproduced, or separate third-party credit. Panel D shows ten cortical
+    community-membership maps; panel E shows normalized entropy. These are new Midnight
+    Scan Club analyses, not reused Nature panels.
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original publisher JPEG; display sizing only.
+  accessed: "2026-12-21"
+  doi: 10.1016/j.celrep.2021.110032
+  display_changes: Reproduced without changes.
+  sha256: 93b089a6b7f8aeb836e4edb318a1c3a619c63b4ee527927d7fce298a7e653cca
+faskowitz2022connectome:
+  file: mammalian-connectome-taxonomy-figure-2.jpg
+  width: 4317
+  height: 3088
+  alt: Matrices and summary plots comparing brain network distances within and between
+    mammalian taxonomic orders.
+  figure: Figure 2
+  credit: Faskowitz et al. (2023)
+  copyright: "© 2023 Faskowitz, Puxeddu, van den Heuvel, Mišić, Yovel, Assaf, Betzel
+    and Sporns"
+  title: Connectome topology of mammalian brains and its relationship to taxonomy
+    and phylogeny
+  source_url: https://doi.org/10.3389/fnins.2022.1044372
+  figure_url: https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.1044372/full#F2
+  original_url: https://www.frontiersin.org/files/Articles/1044372/fnins-16-1044372-HTML/image_m/fnins-16-1044372-g002.jpg
+  license_evidence: https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2022.1044372/full
+  review_note: Article is CC BY 4.0. Figure 2 contains the study's network-distance
+    results with no separate third-party credit; animal silhouettes in other figures
+    are not reused.
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original publisher JPEG; display sizing only.
+  accessed: "2026-12-21"
+  doi: 10.3389/fnins.2022.1044372
+  display_changes: Reproduced without changes.
+  sha256: 3c566ad933c99cd51c0748ab05e83f2d4e0946e6da979888d78364c262320a8c
+tanner2023synchronous:
+  file: movie-watching-boundary-events-figure-3.png
+  width: 2035
+  height: 1110
+  alt: Plots and brain maps showing regional activity around synchronous events at
+    movie scene boundaries.
+  figure: Figure 3
+  credit: Tanner et al. (2023)
+  copyright: "© 2023 Massachusetts Institute of Technology"
+  authors: Jacob C. Tanner, Joshua Faskowitz, Lisa Byrge, Daniel P. Kennedy, Olaf
+    Sporns and Richard F. Betzel
+  title: Synchronous high-amplitude co-fluctuations of functional brain networks during
+    movie-watching
+  source_url: https://doi.org/10.1162/imag_a_00026
+  figure_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12219993/#f3
+  original_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12219993.1/PMC12219993.1.pdf
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC12219993.1/PMC12219993.1.xml
+  review_note: Published permissions explicitly state CC BY 4.0. Full Figure 3 caption
+    describes original activity plots, cortical maps and system comparisons, with
+    no separate third-party exclusion. Movie stills in Figure 4 are not reused. The
+    complete 2035 × 1110 embedded figure on published page 7 was visually compared
+    against the page; all six panels, labels and colorbars are retained.
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original figure image extracted losslessly from the published
+    PDF at its original pixel resolution; display sizing only.
+  accessed: "2026-12-21"
+  doi: 10.1162/imag_a_00026
+  license_evidence_additional: https://pmc-oa-opendata.s3.amazonaws.com/PMC12219993.1/PMC12219993.1.json
+  display_changes: Reproduced without changes.
+  repository_credit: Source PDF provided by NLM PubMed Central.
+  extraction:
+    pdf_page: 7
+    pdf_xref: 1353
+    method: Complete RGB FlateDecode image extracted to lossless PNG using PyMuPDF;
+      original pixel dimensions retained without resampling.
+    source_pdf_sha256: 9dc46a545bfb45c72227e9eff2cdb14ff6f83995c34aa7ac5c906148c5ba4a33
+  sha256: 1388b2101eb7bfd8f27b9e99164a6dc715bcef321f1f9a9c5dc8c35a0986c5e3
+puxeddu2020modular:
+  doi: 10.1016/j.neuroimage.2020.116974
+  title: The modular organization of brain cortical connectivity across the human
+    lifespan
+  file: modular-lifespan-figure-6.jpg
+  alt: Age-dependent line plots, a raincloud plot, cortical maps and a network rendering
+    summarize interhemispheric modular organization across the lifespan.
+  figure: Figure 6
+  credit: Puxeddu, Faskowitz, Betzel, Petti, Astolfi and Sporns (2020)
+  copyright: "© 2020 The Authors"
+  publisher_copyright_statement: "© 2020 The Authors. Published by Elsevier Inc."
+  source_url: https://doi.org/10.1016/j.neuroimage.2020.116974
+  figure_url: https://www.sciencedirect.com/science/article/pii/S1053811920304602#fig6
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S1053811920304602-gr6_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/doi/10.1016/j.neuroimage.2020.116974
+  license_evidence_additional: https://api.crossref.org/works/10.1016/j.neuroimage.2020.116974
+  caption_evidence: https://iris.uniroma1.it/bitstream/11573/1417502/1/Puxeddu_%20The-modular_2020.pdf#page=9
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  changes: None. Complete original high-resolution publisher JPEG; display sizing
+    only.
+  display_changes: Reproduced without changes.
+  reuse_basis: Noncommercial reproduction of the complete, unchanged figure on the
+    author academic website.
+  review_note: Publisher article API and publisher-deposited Crossref version-of-record
+    metadata agree on CC BY-NC-ND 4.0. Crossref supplies the copyright statement.
+    The complete Figure 6 caption on published page 9 describes original topographical
+    cluster analyses, with no separate third-party credit. All six panels, color bars
+    and labels are retained.
+  width: 3551
+  height: 2405
+  sha256: 8ffb26c68edc97096075222fbe0472e1ff032bb1abfb5c968f1693b6c0c36f1b
+  accessed: "2026-12-21"
+betzel2022individualized:
+  doi: 10.1016/j.neuroimage.2022.118993
+  title: Individualized event structure drives individual differences in whole-brain
+    functional connectivity
+  file: individualized-events-figure-4.jpg
+  alt: Similarity matrices and boxplots compare co-fluctuations at peaks and troughs,
+    and the similarity of event patterns within and between individuals.
+  figure: Figure 4
+  credit: Betzel, Cutts, Greenwell, Faskowitz and Sporns (2022)
+  copyright: "© 2022 The Author(s)"
+  publisher_copyright_statement: "© 2022 The Author(s). Published by Elsevier Inc."
+  source_url: https://doi.org/10.1016/j.neuroimage.2022.118993
+  figure_url: https://www.sciencedirect.com/science/article/pii/S1053811922001227#fig4
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S1053811922001227-gr4_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/doi/10.1016/j.neuroimage.2022.118993
+  license_evidence_additional: https://api.crossref.org/works/10.1016/j.neuroimage.2022.118993
+  caption_evidence: https://scispace.com/papers/individualized-event-structure-drives-individual-differences-4ai82c4ueu
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  changes: None. Complete original high-resolution publisher JPEG; display sizing
+    only.
+  display_changes: Reproduced without changes.
+  reuse_basis: Noncommercial reproduction of the complete, unchanged figure on the
+    author academic website.
+  review_note: Publisher article API and publisher-deposited Crossref version-of-record
+    metadata specify CC BY-NC-ND 4.0. Crossref supplies the copyright statement. The
+    complete Figure 4 caption recovered from indexed full-paper text describes original
+    intra-/inter-individual similarity analyses and contains no separate third-party
+    credit; its five panels match the complete publisher image. All panels, axes and
+    labels are retained.
+  width: 3000
+  height: 1004
+  sha256: e746341c3de0d18fd8ac66ff664fa951ae5b22d9beb9d2cd10ec065a376e9d3f
+  accessed: "2026-12-21"
+jo2021subject:
+  doi: 10.1016/j.neuroimage.2021.118204
+  title: Subject identification using edge-centric functional connectivity
+  file: subject-identification-figure-3.jpg
+  alt: Cortical maps and system-level boxplots show how removing individual regions
+    or functional systems changes subject identifiability from edge connectivity.
+  figure: Figure 3
+  credit: Jo, Faskowitz, Zamani Esfahlani, Sporns and Betzel (2021)
+  copyright: "© 2021 The Author(s)"
+  publisher_copyright_statement: "© 2021 The Author(s). Published by Elsevier Inc."
+  source_url: https://doi.org/10.1016/j.neuroimage.2021.118204
+  figure_url: https://www.sciencedirect.com/science/article/pii/S105381192100481X#fig3
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S105381192100481X-gr3_lrg.jpg
+  license_evidence: https://www.sciencedirect.com/science/article/pii/S105381192100481X
+  license_evidence_additional: https://api.elsevier.com/content/article/doi/10.1016/j.neuroimage.2021.118204
+  license_evidence_crossref: https://api.crossref.org/works/10.1016/j.neuroimage.2021.118204
+  caption_evidence: https://www.sciencedirect.com/science/article/pii/S105381192100481X#fig3
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original high-resolution publisher JPEG; display sizing
+    only.
+  display_changes: Reproduced without changes.
+  review_note: The publisher article, Elsevier API and publisher-deposited Crossref
+    version-of-record metadata specify CC BY 4.0. Crossref supplies the copyright
+    statement. The complete Figure 3 caption describes original leave-one-node-out
+    and system-level identification analyses, with no separate third-party credit.
+    The cited functional atlas is an analysis input, not an excluded reproduced image.
+    All four panels and labels are retained.
+  width: 3583
+  height: 2128
+  sha256: "09f2c7eb98db4b12728b3329f093583cf36a6ab7286c8871da806d75ad940b68"
+  accessed: "2026-12-21"
+hayashi2024brainlife:
+  doi: 10.1038/s41592-024-02237-2
+  title: "brainlife.io: a decentralized and open-source cloud platform to support
+    neuroscience research"
+  file: brainlife-replication-figure-2.png
+  alt: Lifespan scatterplots, cortical and retinal measurements, and white-matter
+    tract profiles illustrate multimodal scientific replication with brainlife.io.
+  figure: Figure 2
+  credit: Hayashi et al. (2024)
+  copyright: "© 2024 The Author(s)"
+  source_url: https://doi.org/10.1038/s41592-024-02237-2
+  figure_url: https://www.nature.com/articles/s41592-024-02237-2/figures/2
+  original_url: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41592-024-02237-2/MediaObjects/41592_2024_2237_Fig2_HTML.png
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC11093740.1/PMC11093740.1.xml
+  license_evidence_additional: https://api.crossref.org/works/10.1038/s41592-024-02237-2
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original publisher PNG; display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: Current corrected published article and deposited XML explicitly license
+    images under CC BY 4.0 unless separately credited. Complete Figure 2 caption has
+    no adapted, reproduced, or separate third-party credit. It shows the authors'
+    original replication analyses and clinical measurements. Figure 1 has adapted
+    panels and is not reused.
+  accessed: "2026-12-21"
+  width: 2165
+  height: 1591
+  sha256: 0de7fe5e4917a5f695e7a057166f0e5c5fcc3900415064f54fb7b70a51bf581f
+greenwell2023high:
+  doi: 10.1162/netn_a_00307
+  title: High-amplitude network co-fluctuations linked to variation in hormone concentrations
+    over the menstrual cycle
+  file: hormone-cofluctuations-figure-4.png
+  alt: Brain-network renderings and correlation matrices relate edge and system-level
+    co-fluctuations to progesterone, estradiol, follicle-stimulating hormone and luteinizing
+    hormone.
+  figure: Figure 4
+  credit: Greenwell et al. (2023)
+  copyright: "© 2023 Massachusetts Institute of Technology"
+  source_url: https://doi.org/10.1162/netn_a_00307
+  figure_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10473261/#F4
+  original_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10473261.1/PMC10473261.1.pdf
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC10473261.1/PMC10473261.1.xml
+  license_evidence_additional: https://pmc-oa-opendata.s3.amazonaws.com/PMC10473261.1/PMC10473261.1.json
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: Complete Figure 4 rendered from the published PDF at 300 dpi, including
+    original panel letters, hormone labels, system labels and colorbar; no figure
+    content changed.
+  display_changes: Complete figure rendered from the published PDF.
+  review_note: Published permissions explicitly state CC BY 4.0. Complete Figure 4
+    caption describes original analyses and has no separate third-party credit. The
+    embedded JPEG omits the original vector labels, so the complete published figure
+    was rendered from the PDF, preserving all eight panels A–H and their labels.
+  repository_credit: Source PDF provided by NLM PubMed Central.
+  extraction:
+    method: Render the complete published Figure 4 rectangle, including all original
+      panel letters, hormone labels, brain-system labels and colorbar.
+    pdf_page: 9
+    bounding_box_points:
+      - 100
+      - 80
+      - 515
+      - 366
+    coordinate_system: PDF page top-left origin; coordinates in points.
+    dpi: 300
+    tool: PyMuPDF
+    python: doc[8].get_pixmap(dpi=300, clip=pymupdf.Rect(100,80,515,366), alpha=False)
+    source_pdf_sha256: 11e5c208f64d5681f4d1792aa2ef69ffe2eb4d9e767ec7df5149ff430d23ccec
+  accessed: "2026-12-21"
+  width: 1730
+  height: 1192
+  sha256: 88bc552e28af6dc2f801a92ab2c30e4c2df3d032a811c8784b9353a1cd09c02e
+van2018cortical:
+  doi: 10.1016/j.biopsych.2018.04.023
+  title: Cortical Brain Abnormalities in 4474 Individuals With Schizophrenia and 5098
+    Control Subjects via the Enhancing Neuro Imaging Genetics Through Meta Analysis
+    (ENIGMA) Consortium
+  file: enigma-schizophrenia-cortical-thickness-figure-4.jpg
+  width: 3329
+  height: 1384
+  alt: Two bar-chart panels compare cortical-thickness effect sizes and percentage
+    differences between schizophrenia and control groups, separated by medication
+    group and hemisphere.
+  figure: Figure 4
+  credit: van Erp et al., ENIGMA Schizophrenia Working Group (2018)
+  copyright: "© 2018 Society of Biological Psychiatry"
+  source_url: https://doi.org/10.1016/j.biopsych.2018.04.023
+  figure_url: https://www.sciencedirect.com/science/article/pii/S0006322318315178#fig4
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S0006322318315178-gr4_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/doi/10.1016/j.biopsych.2018.04.023
+  license_evidence_additional: https://api.crossref.org/works/10.1016/j.biopsych.2018.04.023
+  caption_evidence: https://research-information.bris.ac.uk/ws/portalfiles/portal/179144589/1_s2.0_S0006322318315178_main.pdf
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  changes: None. Complete original high-resolution publisher JPEG; display sizing
+    only.
+  display_changes: Reproduced without changes.
+  review_note: The published PDF first page states © 2018 Society of Biological Psychiatry
+    and CC BY-NC-ND 4.0. Publisher API and publisher-deposited Crossref version-of-record
+    metadata confirm that license. Complete Figure 4 caption on printed page 648 (PDF
+    page 6 in the Bristol copy) contains no adapted, reproduced, or separate third-party
+    credit. Both original analysis panels and all labels are retained. Figures 1–3,
+    which use third-party Brain for Blender surface models, are not reused. Noncommercial
+    academic reproduction of the full unchanged figure.
+  contribution_context: Large ENIGMA consortium collaboration; not presented as a
+    Faskowitz-led study.
+  sha256: 2555c4c57eac008aeb8c4fa8accd181ab83b91b75ad5534a6178284b65f01c2e
+  accessed: "2026-12-21"
+levakov2021mapping:
+  doi: 10.1016/j.neuroimage.2021.118469
+  title: Mapping individual differences across brain network structure to function
+    and behavior with connectome embedding
+  file: connectome-embedding-figure-1.jpg
+  width: 3333
+  height: 1947
+  alt: A three-part workflow illustrates random-walk connectome embedding, alignment
+    of embeddings between subjects, and mapping structural connectivity to function
+    and individual differences.
+  figure: Figure 1
+  credit: Levakov, Faskowitz, Avidan and Sporns (2021)
+  copyright: "© 2021 The Authors"
+  publisher_copyright_statement: "© 2021 The Authors. Published by Elsevier Inc."
+  source_url: https://doi.org/10.1016/j.neuroimage.2021.118469
+  figure_url: https://www.sciencedirect.com/science/article/pii/S1053811921007424#fig1
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S1053811921007424-gr1_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/doi/10.1016/j.neuroimage.2021.118469
+  license_evidence_additional: https://api.crossref.org/works/10.1016/j.neuroimage.2021.118469
+  caption_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC8464439.1/PMC8464439.1.xml
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  changes: None. Complete original high-resolution publisher JPEG; display sizing
+    only.
+  display_changes: Reproduced without changes.
+  reuse_basis: Noncommercial reproduction of the complete, unchanged figure on the
+    author academic website.
+  review_note: Publisher article API and publisher-deposited Crossref version-of-record
+    metadata agree on CC BY-NC-ND 4.0; Crossref also supplies the copyright statement.
+    The complete Figure 1 caption in the PMC-deposited article XML describes the original
+    connectome-embedding workflow, including all a.i–iii, b.i–ii and c.i–ii components,
+    with no adapted, reproduced, or separate third-party credit. All three original
+    panels, subpanels, labels and equations are retained.
+  sha256: 134545bea1aaa61467628a976fe7ae32dc6a3578e2205fa600dce42e06bb6def
+  accessed: "2026-12-21"
+
+kelly2018widespread:
+  doi: 10.1038/mp.2017.170
+  title: "Widespread white matter microstructural differences in schizophrenia across
+    4322 individuals: results from the ENIGMA Schizophrenia DTI Working Group"
+  file: schizophrenia-white-matter-figure-2.jpg
+  width: 1001
+  height: 335
+  alt: Bar plots and scatterplots compare fractional anisotropy and diffusivity differences
+    between schizophrenia and control groups across white-matter regions.
+  figure: Figure 2
+  credit: Kelly et al., ENIGMA Schizophrenia DTI Working Group (2018)
+  copyright: "© 2018 The Author(s)"
+  source_url: https://doi.org/10.1038/mp.2017.170
+  figure_url: https://www.nature.com/articles/mp2017170/figures/2
+  original_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5984078.1/PMC5984078.1.pdf
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC5984078.1/PMC5984078.1.xml
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original JPEG image stream extracted intact from the published
+    PDF; display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: Published permissions explicitly include images under CC BY 4.0 unless
+    separately credited. Complete Figure 2 caption describes the original effect-size
+    analyses, with no separate third-party credit. Both panels and all labels were
+    visually compared against published PDF page 6 and retained.
+  resolution_note: The complete 1001 × 335 PDF JPEG is larger than the 834 × 279 publisher
+    HTML image. This is the original available image without upscaling.
+  repository_credit: Source PDF provided by NLM PubMed Central.
+  extraction:
+    pdf_page: 6
+    pdf_xref: 93
+    method: Exact original DCTDecode JPEG stream copied byte-for-byte; no rendering,
+      resampling or recompression.
+    source_pdf_sha256: a61e5d0adc90dc693d75401f71e35f2630a414c5363d888a2e6e12451b55c850
+  contribution_context: Large ENIGMA consortium collaboration; not presented as a
+    Faskowitz-led study.
+  sha256: "082a1c19fad45f132a5edc3b7b503bf01546cda96af5442acb2eecf6cc9ad133"
+  accessed: "2026-12-21"
+hibar2016subcortical:
+  doi: 10.1038/mp.2015.227
+  title: Subcortical volumetric abnormalities in bipolar disorder
+  file: bipolar-subcortical-volumes-figure-1.jpg
+  width: 800
+  height: 541
+  alt: Colored bars and error bars compare adjusted subcortical brain-volume effect
+    sizes between bipolar disorder and control groups.
+  figure: Figure 1
+  credit: Hibar et al., ENIGMA Bipolar Disorder Working Group (2016)
+  copyright: "© 2016 Macmillan Publishers Limited"
+  source_url: https://doi.org/10.1038/mp.2015.227
+  figure_url: https://www.nature.com/articles/mp2015227/figures/1
+  original_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC5116479.1/PMC5116479.1.pdf
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC5116479.1/PMC5116479.1.xml
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  changes: None. Complete original JPEG image stream extracted intact from the published
+    PDF; display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: Published permissions explicitly include images under CC BY-NC-ND 4.0
+    unless separately credited. Complete Figure 1 caption has no adapted, reproduced,
+    or separate third-party credit. The complete unchanged original analysis figure
+    was visually compared against published PDF page 3. Noncommercial academic reproduction
+    retains all bars, labels and error estimates.
+  resolution_note: The complete 800 × 541 PDF JPEG is larger than the 667 × 450 publisher
+    HTML image. This is the original available image without upscaling.
+  repository_credit: Source PDF provided by NLM PubMed Central.
+  extraction:
+    pdf_page: 3
+    pdf_xref: 30
+    method: Exact original DCTDecode JPEG stream copied byte-for-byte; no rendering,
+      resampling or recompression.
+    source_pdf_sha256: dac4a0081e132252a916200e6fb71116988977ac612160313cdd11e5ca85b9de
+  contribution_context: ENIGMA Bipolar Disorder Working Group collaboration.
+  sha256: f7eb24fa08f83ddeabd1311427aaff44ab090d11ca3dbdedac554b3a4c2f8a3e
+  accessed: "2026-12-21"
+whelan2016heritability:
+  doi: 10.1016/j.neuroimage.2015.12.039
+  title: Heritability and reliability of automatically segmented human hippocampal
+    formation subregions
+  file: hippocampal-subfield-heritability-figure-2.jpg
+  width: 2471
+  height: 1807
+  alt: Horizontal bars with uncertainty intervals compare heritability estimates for
+    the whole hippocampus and its automatically segmented subfields.
+  figure: Figure 2
+  credit: Whelan et al. (2016)
+  copyright: "© 2016 The Authors"
+  source_url: https://doi.org/10.1016/j.neuroimage.2015.12.039
+  figure_url: https://www.sciencedirect.com/science/article/pii/S1053811915011520#f0010
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S1053811915011520-gr2_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/doi/10.1016/j.neuroimage.2015.12.039
+  license_evidence_additional: https://pmc-oa-opendata.s3.amazonaws.com/PMC4883013.1/PMC4883013.1.xml
+  license_evidence_crossref: https://api.crossref.org/works/10.1016/j.neuroimage.2015.12.039
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original high-resolution publisher JPEG; display sizing
+    only.
+  display_changes: Reproduced without changes.
+  review_note: Publisher API and deposited article permissions specify CC BY 4.0.
+    Crossref supplies the © 2016 Authors copyright statement. Figure 2 caption describes
+    original QTIM heritability estimates and has no third-party credit. Complete original
+    chart retains all thirteen region bars, axis labels and uncertainty intervals;
+    participant images in Figure 1 are not reused.
+  sha256: fd23f74f6a8485ab152e5fd2ac3011afcc252809b3af92cb92ce06c1fa131fdf
+  accessed: "2026-12-21"
+pizzagalli2020reliability:
+  doi: 10.1038/s42003-020-01163-1
+  title: The reliability and heritability of cortical folds and their genetic correlations
+    across hemispheres
+  file: cortical-fold-reliability-figure-1.png
+  width: 1534
+  height: 826
+  alt: Cortical sulcal maps and grouped boxplots compare test-retest reliability for
+    length, depth, width and surface-area measurements across cohorts.
+  figure: Figure 1
+  credit: Pizzagalli et al. (2020)
+  copyright: "© 2020 The Author(s)"
+  source_url: https://doi.org/10.1038/s42003-020-01163-1
+  figure_url: https://www.nature.com/articles/s42003-020-01163-1/figures/1
+  original_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC7493906.1/PMC7493906.1.pdf
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC7493906.1/PMC7493906.1.xml
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: Complete Figure 1 rendered from the published PDF at 300 dpi, including
+    original vector panel letters, grid headings, descriptor labels and colorbar ticks;
+    no figure content changed.
+  display_changes: Complete figure rendered from the published PDF.
+  review_note: Published permissions explicitly include images under CC BY 4.0 unless
+    separately credited. Complete Figure 1 caption contains no adapted, reproduced,
+    or separate third-party credit. The complete figure was rendered from published
+    PDF page 4 because its embedded raster omits original vector labels; both panels,
+    all four descriptor rows and all boxplots are preserved and visually compared
+    against the full page.
+  repository_credit: Source PDF provided by NLM PubMed Central.
+  extraction:
+    pdf_page: 4
+    bounding_box_points:
+      - 115
+      - 45
+      - 483
+      - 243
+    coordinate_system: PDF page top-left origin; coordinates in points.
+    dpi: 300
+    method: Render complete Figure 1 including original vector labels and all figure
+      panels; no figure content removed.
+    tool: PyMuPDF
+    python: doc[3].get_pixmap(dpi=300, clip=pymupdf.Rect(115,45,483,243), alpha=False)
+    source_pdf_sha256: aac7e0acf57b84e6afd3d7331897f77964d53bee2b0c3b61537e26b52d995f0d
+  sha256: e625ab49104a2a22e29b2b8e319675aadcc48310d9063921aeb23f57afa465d2
+  accessed: "2026-12-21"
+hughes2020aging:
+  doi: 10.1016/j.neuroimage.2020.116521
+  title: Aging relates to a disproportionately weaker functional architecture of brain
+    networks during rest and task states
+  file: aging-rest-task-networks-figure-2.jpg
+  width: 1386
+  height: 1669
+  alt: Violin plots compare correlations between resting-state and task functional
+    connectivity in younger and older adults.
+  figure: Figure 2
+  credit: Hughes et al. (2020)
+  copyright: "© 2020 Published by Elsevier Inc."
+  source_url: https://doi.org/10.1016/j.neuroimage.2020.116521
+  figure_url: https://www.sciencedirect.com/science/article/pii/S1053811920300082#fig2
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S1053811920300082-gr2_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/doi/10.1016/j.neuroimage.2020.116521
+  license_evidence_additional: https://api.crossref.org/works/10.1016/j.neuroimage.2020.116521
+  caption_evidence: https://krendlab.iu.edu/publications/publication_pdfs/hughesetal_2020.pdf#page=5
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  changes: None. Full original publisher high-resolution JPEG; display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: Complete Figure 2 caption on published page 5 describes original violin
+    plots and contains no reproduced, adapted, or third-party credit. Publisher PDF
+    page 1, publisher API openaccessUserLicense, and Crossref version-of-record license
+    all specify CC BY-NC-ND 4.0. Complete original 1386 × 1669 publisher large JPEG
+    retained without alteration.
+  sha256: e72b04fd475032a9d6505659290d124e4d33c5cac7b516d4a4ad9bb3029528d1
+  accessed: "2026-12-21"
+  reuse_basis: Noncommercial reproduction of the complete, unchanged figure on the
+    author academic website.
+esfahlani2021modularity:
+  doi: 10.1016/j.neuroimage.2021.118607
+  title: Modularity maximization as a flexible and generic framework for brain network
+    exploratory analysis
+  file: modularity-maximization-figure-1.jpg
+  width: 2917
+  height: 1933
+  alt: Observed and expected connectivity matrices illustrate modularity maximization
+    and compare high- and low-quality community partitions.
+  figure: Figure 1
+  credit: Zamani Esfahlani et al. (2021)
+  copyright: "© 2021 The Authors. Published by Elsevier Inc."
+  source_url: https://doi.org/10.1016/j.neuroimage.2021.118607
+  figure_url: https://www.sciencedirect.com/science/article/pii/S1053811921008806#fig1
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S1053811921008806-gr1_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/doi/10.1016/j.neuroimage.2021.118607
+  license_evidence_additional: https://api.crossref.org/works/10.1016/j.neuroimage.2021.118607
+  caption_evidence: https://iris.uniroma1.it/retrieve/433d15b1-99f9-4464-a0f8-fc5e347e7d38/Esfahlani_Modularity_2021.pdf#page=3
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Full original publisher high-resolution JPEG; display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: Complete Figure 1 caption on published page 3 describes an original
+    network-analysis schematic and contains no reproduced, adapted, or third-party
+    credit. Published PDF page 1, publisher API openaccessUserLicense, and Crossref
+    version-of-record license specify CC BY 4.0. Complete original 2917 × 1933 publisher
+    large JPEG retains all four panels and labels.
+  sha256: 52836e6c4e171be721402e270e661cc3c0b29025b1986c36b23218ba0085de64
+  accessed: "2026-12-21"
+puxeddu2022multi:
+  doi: 10.1016/j.neuroimage.2022.119673
+  title: Multi-modal and multi-subject modular organization of human brain networks
+  file: multimodal-modular-organization-figure-2.jpg
+  width: 3000
+  height: 1563
+  alt: Entropy plots, cortical maps, and a bar chart show how structural and functional
+    brain communities align as multilayer coupling increases.
+  figure: Figure 2
+  credit: Puxeddu et al. (2022)
+  copyright: "© 2022 The Author(s). Published by Elsevier Inc."
+  source_url: https://doi.org/10.1016/j.neuroimage.2022.119673
+  figure_url: https://www.sciencedirect.com/science/article/pii/S1053811922007947#fig2
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S1053811922007947-gr2_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/doi/10.1016/j.neuroimage.2022.119673
+  license_evidence_additional: https://api.crossref.org/works/10.1016/j.neuroimage.2022.119673
+  caption_evidence: https://iris.uniroma1.it/bitstream/11573/1661339/1/Puxeddu_Multi-modal_2022.pdf#page=6
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Full original publisher high-resolution JPEG; display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: Complete Figure 2 caption on published page 6 describes original structural-functional
+    community comparisons and contains no reproduced, adapted, or third-party credit.
+    Published PDF page 1, publisher API openaccessUserLicense, and Crossref version-of-record
+    license specify CC BY 4.0. Complete original 3000 × 1563 publisher large JPEG
+    retains all five panels and labels.
+  sha256: 9e2ba13b34eec73a590fd8557893157b0a2f9ab6544a57cdfd333a9d10813593
+  accessed: "2026-12-21"
+wehrheim2023few:
+  doi: 10.1016/j.neuroimage.2023.120246
+  title: Few temporally distributed brain connectivity states predict human cognitive
+    abilities
+  file: cognitive-connectivity-states-figure-1.jpg
+  width: 2675
+  height: 2378
+  alt: A complete workflow diagram shows fMRI time series, instantaneous cofluctuations,
+    frame selection, and reconstruction of state-restricted connectivity.
+  figure: Figure 1
+  credit: Wehrheim et al. (2023)
+  copyright: "© 2023 The Author(s). Published by Elsevier Inc."
+  source_url: https://doi.org/10.1016/j.neuroimage.2023.120246
+  figure_url: https://www.sciencedirect.com/science/article/pii/S105381192300397X#fig1
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S105381192300397X-gr1_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/doi/10.1016/j.neuroimage.2023.120246
+  license_evidence_additional: https://api.crossref.org/works/10.1016/j.neuroimage.2023.120246
+  caption_evidence: https://opus.bibliothek.uni-wuerzburg.de/files/34987/1-s2.0-S105381192300397X-main.pdf#page=4
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Full original publisher high-resolution JPEG; display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: Complete Figure 1 caption on published page 4 describes the authors’
+    state-restricted connectivity workflow and contains no reproduced, adapted, or
+    third-party credit. Schaefer et al. and Esfahlani et al. are cited for analysis
+    methods, without a reproduced-figure credit. Publisher PDF page 1, publisher API
+    openaccessUserLicense, and Crossref version-of-record license specify CC BY 4.0.
+    Published page 4 rendered for visual comparison with the original 2675 × 2378
+    publisher large JPEG; all six panels and labels retained.
+  sha256: 7be3caa5b350d740c67988ff70fc04b5afabec74930abb13e9609b1c7a17c36f
+  accessed: "2026-12-21"
+tanner2024multi:
+  doi: 10.1038/s41467-024-50248-6
+  title: A multi-modal, asymmetric, weighted, and signed description of anatomical
+    connectivity
+  file: signed-asymmetric-connectivity-figure-4.png
+  alt: Matrices, cortical maps and distributions summarize asymmetry and incoming/outgoing
+    weight similarity in a signed, weighted anatomical connectome.
+  figure: Figure 4
+  credit: Tanner et al. (2024)
+  copyright: "© 2024 The Author(s)"
+  source_url: https://doi.org/10.1038/s41467-024-50248-6
+  figure_url: https://www.nature.com/articles/s41467-024-50248-6/figures/4
+  original_url: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-024-50248-6/MediaObjects/41467_2024_50248_Fig4_HTML.png
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC11245624.1/PMC11245624.1.xml
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original publisher PNG; display sizing only.
+  review_note: Published permissions explicitly include images under CC BY 4.0 unless
+    separately credited. Complete Figure 4 caption describes original asymmetry matrices,
+    system summaries, cortical maps and distributions, with no adapted, reproduced,
+    or separate third-party credit. All panels a–g and their labels are retained.
+  width: 2050
+  height: 945
+  sha256: c135e2201ea5ef74097fcc05847f2d8cb756ce2b800aef38e2c49d7dc73cffa5
+  display_changes: Reproduced without changes.
+  accessed: "2026-12-21"
+idesis2022edge:
+  doi: 10.1016/j.nicl.2022.103055
+  title: "Edge-centric analysis of stroke patients: An alternative approach for biomarkers
+    of lesion recovery"
+  file: stroke-edge-connectivity-figure-3.jpg
+  alt: Cortical entropy-difference maps, distributions, functional-connectivity matrices
+    and network diagrams compare stroke patients and controls across three recovery
+    times.
+  figure: Figure 3
+  credit: Idesis et al. (2022)
+  copyright: "© 2022 The Authors"
+  source_url: https://doi.org/10.1016/j.nicl.2022.103055
+  figure_url: https://www.sciencedirect.com/science/article/pii/S2213158222001206#fig3
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S2213158222001206-gr3_lrg.jpg
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC9163596.1/PMC9163596.1.xml
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  changes: None. Complete original high-resolution publisher JPEG; display sizing
+    only.
+  reuse_basis: Noncommercial academic reproduction of the complete, unchanged published
+    figure.
+  review_note: Published permissions explicitly state CC BY-NC-ND 4.0. Complete Figure
+    3 caption describes original analyses of entropy, functional connectivity and
+    network differences during recovery, without adapted, reproduced, or separate
+    third-party credit. Both matrix/distribution columns at all three time points
+    and panel C are retained, including every label and colorbar.
+  width: 2756
+  height: 3562
+  sha256: 655bd7c086aeeb19a2773dfa9428c30b1a6eb2b00e1dbeeee01352a80d6141b7
+  display_changes: Reproduced without changes.
+  accessed: "2026-12-21"
+betzel2023hierarchical:
+  doi: 10.1162/netn_a_00321
+  title: Hierarchical organization of spontaneous co-fluctuations in densely sampled
+    individuals using fMRI
+  file: hierarchical-cofluctuations-figure-2.jpg
+  alt: Nested community labels, concordance and co-assignment matrices, circular profiles
+    and cortical maps reveal a hierarchy of co-fluctuation patterns.
+  figure: Figure 2
+  credit: Betzel et al. (2023)
+  copyright: "© 2023 Massachusetts Institute of Technology"
+  source_url: https://doi.org/10.1162/netn_a_00321
+  figure_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10473297/#F2
+  original_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC10473297.1/PMC10473297.1.pdf
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC10473297.1/PMC10473297.1.xml
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original JPEG image stream extracted byte-for-byte from
+    the published PDF; display sizing only.
+  repository_credit: Source PDF provided by NLM PubMed Central.
+  review_note: Published permissions explicitly state CC BY 4.0. Complete Figure 2
+    caption contains no adapted, reproduced, or separate third-party credit. The cited
+    color-generation software and canonical brain-system labels are analysis references,
+    not excluded reproduced artwork. Original image was compared with published PDF
+    page 5; every panel A–J, label, cortical map and colorbar is retained.
+  extraction:
+    method: Original complete JPEG DCTDecode image stream /Im4, PDF xref 162; exact
+      encoded bytes copied without resampling.
+    pdf_page: 5
+    printed_page: 930
+    source_pdf_sha256: 16d9b48fd038e0e72dbec907e59b65a4506beff33de62b4fb1f55272036a3253
+  width: 2240
+  height: 1487
+  sha256: 49e0a431f02f75d296b9be00a9803c71779ffd46de5619acaf0f972fec86b717
+  display_changes: Reproduced without changes.
+  accessed: "2026-12-21"
+puxeddu2024relation:
+  doi: 10.1371/journal.pbio.3002489
+  title: Relation of connectome topology to brain volume across 103 mammalian species
+  file: mammalian-brain-volume-modularity-figure-3.png
+  alt: Six taxonomically colored scatterplots relate mammalian brain volume to modular
+    organization, connection weight, distance, cost and interhemispheric coupling.
+  figure: Figure 3
+  credit: Puxeddu et al. (2024)
+  copyright: "© 2024 Puxeddu et al."
+  source_url: https://doi.org/10.1371/journal.pbio.3002489
+  figure_url: https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3002489#pbio.3002489.g003
+  original_url: https://journals.plos.org/plosbiology/article/figure/image?size=large&id=10.1371/journal.pbio.3002489.g003
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC10868790.1/PMC10868790.1.xml
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original publisher PNG; display sizing only.
+  review_note: Published permissions explicitly state CC BY 4.0. Full Figure 3 caption
+    identifies the authors’ original modular-organization analyses and contains no
+    separate third-party credit. All six panels A–F and the taxonomic color legend
+    are retained. Figure 6, which contains BioRender animal clip art, is not reused.
+  width: 2100
+  height: 1898
+  sha256: 431218f55f4d68f0c46ea3c6142c06a7b3cabb73a849d702aa9c0eab482021ad
+  display_changes: Reproduced without changes.
+  accessed: "2026-12-21"
+chumin2022cortico:
+  doi: 10.1016/j.neuroimage.2022.118971
+  title: Cortico-subcortical interactions in overlapping communities of edge functional
+    connectivity
+  file: cortico-subcortical-communities-figure-3.jpg
+  width: 2917
+  height: 2954
+  alt: Cortical surface maps and subcortical cross-sections show the fraction of each
+    region's edges assigned to seven overlapping communities.
+  figure: Figure 3
+  credit: Chumin et al. (2022)
+  authors: Evgeny J. Chumin, Joshua Faskowitz, Farnaz Zamani Esfahlani, Youngheun
+    Jo, Haily Merritt, Jacob Tanner, Sarah A. Cutts, Maria Pope, Richard Betzel and
+    Olaf Sporns
+  copyright: Published by Elsevier Inc.
+  copyright_note: The publisher-deposited copyright assertion records 'Published by
+    Elsevier Inc.' without a separate copyright-holder statement.
+  source_url: https://doi.org/10.1016/j.neuroimage.2022.118971
+  figure_url: https://www.sciencedirect.com/science/article/pii/S1053811922001008#fig3
+  original_url: https://ars.els-cdn.com/content/image/1-s2.0-S1053811922001008-gr3_lrg.jpg
+  license_evidence: https://api.elsevier.com/content/article/doi/10.1016/j.neuroimage.2022.118971
+  license_evidence_additional: https://api.crossref.org/works/10.1016/j.neuroimage.2022.118971
+  caption_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC9903436.1/PMC9903436.1.xml
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  changes: None. Complete original high-resolution publisher JPEG; display sizing
+    only.
+  display_changes: Reproduced without changes.
+  reuse_basis: Noncommercial academic reproduction of the complete, unchanged figure.
+  review_note: Publisher article API and publisher-deposited version-of-record license
+    both specify CC BY-NC-ND 4.0, also confirmed in the deposited manuscript. Complete
+    Figure 3 caption describes original edge-community membership maps and has no
+    separate adapted/reproduced figure credit. Schaefer/Tian parcellations and the
+    MNI152 anatomical underlay are identified as analysis inputs. All seven community
+    rows, anatomical coordinates and colorbars are retained.
+  accessed: "2026-12-21"
+  sha256: 0f7beb0e3b41a3ed1b81529f07c1d93d2af1ab556aa6a9114b1e6147f6bd6630
+ragone2024modular:
+  doi: 10.1038/s42003-024-05766-w
+  title: Modular subgraphs in large-scale connectomes underpin spontaneous co-fluctuation
+    events in mouse and human brains
+  file: modular-subgraphs-mouse-human-figure-4.png
+  width: 1501
+  height: 1186
+  alt: Mouse-brain bipartition maps, force-directed structural subnetworks and induced-modularity
+    distributions link three co-fluctuation event clusters to anatomical connectivity.
+  figure: Figure 4
+  credit: Ragone et al. (2024)
+  copyright: "© 2024 The Author(s)"
+  source_url: https://doi.org/10.1038/s42003-024-05766-w
+  figure_url: https://www.nature.com/articles/s42003-024-05766-w/figures/4
+  original_url: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-024-05766-w/MediaObjects/42003_2024_5766_Fig4_HTML.png
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC10810083.1/PMC10810083.1.xml
+  license_evidence_additional: https://pmc-oa-opendata.s3.amazonaws.com/PMC10810083.1/PMC10810083.1.json
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original publisher PNG; display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: Published permissions explicitly include images under CC BY 4.0 unless
+    separately credited. Complete Figure 4 caption describes the authors' original
+    bipartition communities, force-directed layouts and induced-modularity analyses,
+    with no adapted, reproduced, or separate third-party credit. All nine panels a–i,
+    anatomical labels, network nodes and distribution legends are retained.
+  sha256: 1e5f678e5c247fdf4892076b0665a1499927e456817d43fd68529915e877cb9d
+  accessed: "2026-12-21"
+betzel2026controlling:
+  doi: 10.1038/s42003-026-09560-8
+  title: Controlling the human connectome with spatially diffuse input signals
+  file: spatially-diffuse-control-figure-1.png
+  width: 2000
+  height: 1300
+  alt: Brain activity maps and network diagrams illustrate how spatially diffuse control inputs alter brain-state trajectories and differ from inputs to a single region.
+  figure: Figure 1
+  credit: Betzel et al. (2026)
+  copyright: "© The Author(s) 2026"
+  source_url: https://doi.org/10.1038/s42003-026-09560-8
+  figure_url: https://www.nature.com/articles/s42003-026-09560-8/figures/1
+  original_url: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-026-09560-8/MediaObjects/42003_2026_9560_Fig1_HTML.png
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC13066548.1/PMC13066548.1.xml
+  license_evidence_additional: https://www.nature.com/articles/s42003-026-09560-8#rightslink
+  caption_evidence: https://pmc.ncbi.nlm.nih.gov/articles/PMC13066548/#Fig1
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  reuse_basis: Noncommercial reproduction of the complete, unchanged published figure on the author academic website.
+  changes: None. Complete original publisher PNG; display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: The published article explicitly licenses images under CC BY-NC-ND 4.0 unless a credit line states otherwise. The complete Figure 1 caption, Illustration of optimal control framework, describes original brain-state, trajectory, connectome, and input-model illustrations with no separate third-party credit or exclusion. Original publisher full-resolution 2000 × 1300 PNG retained byte-for-byte, including panels a–f, both color scales, axes, and annotations. The source PNG has a fully opaque alpha channel; its pixels and encoding are unchanged.
+  sha256: 7c353c5f859488a78bcf3881887aa18d8211a239d7922f4a44eb4206ee8e6722
+  accessed: "2026-12-21"
+weaver2026quantifying:
+  doi: 10.1073/pnas.2531115123
+  title: Quantifying the compressibility of the human brain
+  file: brain-compressibility-figure-2.png
+  width: 2312
+  height: 2801
+  alt: Entropy curves and covariance matrices compare how optimal, strongest-correlation, and random networks predict human brain activity from sparse sets of correlations.
+  figure: Figure 2
+  credit: Weaver, Faskowitz, Betzel and Lynn (2026)
+  copyright: "Copyright © 2026 the Author(s). Published by PNAS."
+  source_url: https://doi.org/10.1073/pnas.2531115123
+  figure_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12846795/#fig02
+  original_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC12846795.1/PMC12846795.1.pdf
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC12846795.1/PMC12846795.1.xml
+  license_evidence_additional: https://pmc-oa-opendata.s3.amazonaws.com/PMC12846795.1/PMC12846795.1.json
+  caption_evidence: https://pmc.ncbi.nlm.nih.gov/articles/PMC12846795/#fig02
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: Complete Figure 2 rendered from the published PDF at 400 dpi, including original panel labels; no figure content changed.
+  display_changes: Complete figure rendered from the published PDF.
+  review_note: The published article and deposited permissions specify CC BY 4.0. The complete Figure 2 caption, Human neural activity is highly compressible, describes original entropy and covariance analyses and has no separate third-party credit or exclusion. Published PDF page 4 was visually compared with the extracted full figure; all panels A–F, axes, legends, error bands, covariance color scale, and fraction-of-correlations arrow are retained. Rendering retains the PDF's vector panel labels and axes alongside high-resolution matrix rasters, rather than enlarging the 794 × 992 inline display JPEG. Publisher HTML was unavailable, so the final complete figure was rendered from the version-of-record PDF provided by PMC.
+  pdf_page: 4
+  extraction: Complete Figure 2 bounding rectangle [85, 29, 501, 533] in top-left-origin PDF points on page 4, rendered at 400 dpi with PyMuPDF using alpha=False; RGB PNG, no resampling of an existing display JPEG. Source PDF SHA-256 4d204e48325cc2112920b19dee3834fe3836fd606d7827b939a1667f9d4453f2.
+  repository_credit: Source PDF provided by NLM PubMed Central.
+  sha256: 69135ce3952a665c10e7301852fd05bacb8ece6733681006d1519ffeab4ce3b8
+  accessed: "2026-12-21"
+thiele2025decoding:
+  doi: 10.1038/s42003-025-09354-4
+  title: Decoding the human brain during intelligence testing
+  file: intelligence-testing-centrality-figure-5.png
+  width: 1350
+  height: 882
+  alt: Cortical maps show associations of intelligence with degree centrality and
+    participation coefficient during intelligence testing, with significant regions
+    marked in separate lower panels.
+  figure: Figure 5
+  credit: Thiele et al. (2025)
+  copyright: "© 2025 The Author(s)"
+  source_url: https://doi.org/10.1038/s42003-025-09354-4
+  figure_url: https://www.nature.com/articles/s42003-025-09354-4/figures/5
+  original_url: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-025-09354-4/MediaObjects/42003_2025_9354_Fig5_HTML.png
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC12820092.1/PMC12820092.1.xml
+  license_evidence_additional: https://pmc-oa-opendata.s3.amazonaws.com/PMC12820092.1/PMC12820092.1.json
+  caption_evidence: https://pmc.ncbi.nlm.nih.gov/articles/PMC12820092/#Fig5
+  license: CC BY 4.0
+  license_url: https://creativecommons.org/licenses/by/4.0/
+  changes: None. Complete original publisher PNG; display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: Published permissions explicitly include images under CC BY 4.0 unless
+    separately credited. Complete Figure 5 caption describes the authors' fMRI-based
+    centrality analysis and contains no adapted, reproduced, BioRender, or separate
+    third-party credit. Original publisher PNG is 1350 × 882 and fully opaque. The
+    paper was published online December 23, 2025; its 2026 volume assignment does not
+    change the existing bibliography key or year.
+  sha256: 1cdae6bbd9208388a1dd8f8499434defa70586930d2a8b5bf765a712dd2abf01
+  accessed: "2026-12-21"
+popp2026trait:
+  doi: 10.1002/hbm.70533
+  title: Trait-Relevant Tasks Improve Personality Prediction From Structural-Functional
+    Brain Network Coupling
+  file: personality-task-coupling-figure-3.jpg
+  width: 2079
+  height: 1691
+  alt: Cortical maps across seven tasks identify communication measures whose
+    structure-function coupling is most positively or negatively associated with
+    conscientiousness.
+  figure: Figure 3
+  credit: Popp et al. (2026)
+  copyright: "© 2026 The Author(s). Human Brain Mapping published by Wiley Periodicals LLC"
+  source_url: https://doi.org/10.1002/hbm.70533
+  figure_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC13124662/#hbm70533-fig-0003
+  original_url: https://pmc-oa-opendata.s3.amazonaws.com/PMC13124662.1/PMC13124662.1.pdf
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC13124662.1/PMC13124662.1.xml
+  license_evidence_additional: https://pmc-oa-opendata.s3.amazonaws.com/PMC13124662.1/PMC13124662.1.json
+  caption_evidence: https://pmc.ncbi.nlm.nih.gov/articles/PMC13124662/#hbm70533-fig-0003
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  reuse_basis: Noncommercial reproduction of the complete, unchanged published figure
+    on the author academic website.
+  changes: None. Complete original JPEG extracted intact from the published PDF;
+    display sizing only.
+  display_changes: Reproduced without changes.
+  review_note: Published article permissions and PMC metadata specify CC BY-NC-ND
+    4.0. Figure 3 presents original conscientiousness analysis and has no separate
+    adapted, reproduced, BioRender, or third-party credit. Figure 1, which is adapted
+    from a prior paper, was avoided. Published PDF page 10 was rendered and visually
+    compared with the exact extracted JPEG, which includes every cortical map,
+    task label, border, and legend. Original 2079 × 1691 JPEG exceeds the 1064 × 865
+    PMC display WebP.
+  pdf_page: 10
+  extraction: Original JPEG image stream /Im0 (PDF xref 23, DCTDecode) on published
+    page 10; exact encoded bytes copied without rendering or resampling.
+  source_pdf_sha256: 20ab2e532b725d624a98721b1a75162e01f6a1f2c56e60ed9e76a37106e4dfab
+  repository_credit: Source PDF provided by NLM PubMed Central.
+  sha256: efef9a2890df41c623c6d10bfdbd7c99bb86f05857e2c8d8149ab48d9eb25cb4
+  accessed: "2026-12-21"
+puxeddu2025leveraging:
+  doi: 10.1038/s42003-025-08198-2
+  title: Leveraging multivariate information for community detection in functional brain networks
+  file: multivariate-community-detection-figure-3.png
+  width: 2000
+  height: 1303
+  alt: Colored cortical maps, module assignments and overlap plots compare communities optimized for multivariate redundancy with canonical resting-state systems.
+  figure: Figure 3
+  credit: Puxeddu et al. (2025)
+  copyright: "© 2025 The Author(s)"
+  source_url: https://doi.org/10.1038/s42003-025-08198-2
+  figure_url: https://www.nature.com/articles/s42003-025-08198-2/figures/3
+  original_url: https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-025-08198-2/MediaObjects/42003_2025_8198_Fig3_HTML.png
+  license_evidence: https://pmc-oa-opendata.s3.amazonaws.com/PMC12125332.1/PMC12125332.1.xml
+  caption_evidence: https://www.nature.com/articles/s42003-025-08198-2/figures/3
+  license: CC BY-NC-ND 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-nd/4.0/
+  changes: None. Complete original publisher PNG; display sizing only.
+  display_changes: Reproduced without changes.
+  reuse_basis: Noncommercial academic reproduction of the complete, unchanged published figure.
+  review_note: Published permissions explicitly include images under CC BY-NC-ND 4.0 unless separately credited. The complete Figure 3 caption describes original analyses comparing redundancy-optimized partitions with canonical resting-state systems and has no separate adapted, reproduced or third-party image credit. Canonical systems are cited analysis inputs. All four panels A–D, cortical views, legends, axes and colorbars are retained. Original PNG has a fully opaque alpha channel.
+  sha256: 2e2c0c3913ce363462c0f6608adeb34896166aa924952db2c3d4225dc5cebdac
+  accessed: "2026-12-21"

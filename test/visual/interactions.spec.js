@@ -84,8 +84,8 @@ test("selected publication figures load with credits and open in the image viewe
   await preparePage(page);
   await openPage(page, "/publications/");
   const figures = page.locator(".publications img.preview");
-  await expect(figures).toHaveCount(11);
-  await expect(page.locator(".publication-preview-credit")).toHaveCount(11);
+  await expect(figures).toHaveCount(40);
+  await expect(page.locator(".publication-preview-credit")).toHaveCount(40);
   await expect(figures.first()).toHaveAttribute("loading", "lazy");
   await figures.evaluateAll((images) => images.forEach((image) => (image.loading = "eager")));
   await expect
