@@ -17,6 +17,9 @@ sections:
         start_label: Start with the example
         start_url: https://github.com/brain-networks/edge-centric_demo/blob/main/example_code.m
         links:
+          - label: Try the interactive explainer
+            url: /explore/edge-time-series/
+            internal: true
           - label: Code and overview
             url: https://github.com/brain-networks/edge-centric_demo
           - label: Paper

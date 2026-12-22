@@ -12,6 +12,8 @@ A correlation coefficient gives us a useful summary of how two brain regions' fM
 
 One way to approach this question is to work with **edge time series**. These traces describe moment-to-moment co-fluctuations between pairs of regions, at the temporal resolution of the original fMRI data. They give us a way to unpack the correlation calculation and ask questions about individual connections as a scan unfolds.
 
+[Try the interactive explainer]({{ '/explore/edge-time-series/' | relative_url }}) to explore two signals, their co-fluctuations, and examples with the same correlation but different temporal patterns.
+
 In our [2026 Imaging Neuroscience study](https://doi.org/10.1162/IMAG.a.1126), we identified **edge events**: contiguous periods when a connection's co-fluctuation exceeded a threshold. We recorded each event's occurrence and duration. This definition concerns individual connections; it is distinct from selecting high-amplitude frames across the whole brain.
 
 <figure class="research-figure">

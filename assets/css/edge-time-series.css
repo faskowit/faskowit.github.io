@@ -1,0 +1,302 @@
+.edge-explainer {
+  --edge-a: var(--global-theme-color);
+  --edge-b: #a66b16;
+  --edge-positive: #187d89;
+  --edge-negative: #8855a8;
+  background: var(--global-card-bg-color, var(--global-bg-color));
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  margin: 1.75rem 0 2.5rem;
+  padding: 1.5rem;
+}
+html[data-theme="dark"] .edge-explainer {
+  --edge-b: #dda248;
+  --edge-positive: #50becb;
+  --edge-negative: #bd91e8;
+}
+.edge-explainer [hidden] {
+  display: none !important;
+}
+.edge-example-heading {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+.edge-presets {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+.edge-presets legend {
+  float: none;
+  font-size: 0.85rem;
+  margin: 0 0 0.45rem;
+  padding: 0;
+  width: auto;
+}
+.edge-preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.edge-preset-buttons button {
+  background: var(--global-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.3rem;
+  color: var(--global-text-color);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+}
+.edge-preset-buttons button[aria-pressed="true"] {
+  border-color: var(--global-theme-color);
+  box-shadow: inset 0 -2px 0 var(--global-theme-color);
+  font-weight: 400;
+}
+.edge-preset-buttons button:hover {
+  border-color: var(--global-theme-color);
+}
+
+.edge-preset-buttons button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.edge-explainer button:focus-visible,
+.edge-explainer input:focus-visible {
+  outline: 3px solid var(--global-theme-color);
+  outline-offset: 3px;
+}
+.edge-correlation-summary {
+  display: flex;
+  flex-direction: column;
+}
+.edge-correlation-summary span {
+  font-size: 0.8rem;
+}
+.edge-correlation-summary output {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.edge-example-description,
+.edge-static-note {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+.edge-figure {
+  margin: 1.4rem 0 1.8rem;
+}
+.edge-figure-heading {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+}
+.edge-figure-heading h2 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+.edge-signal-legend {
+  display: flex;
+  font-size: 0.8rem;
+  gap: 1rem;
+}
+.edge-key-a,
+.edge-key-b {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.4rem;
+}
+.edge-key-a::before,
+.edge-key-b::before {
+  border-top: 2px solid var(--edge-a);
+  content: "";
+  width: 1.2rem;
+}
+.edge-key-b::before {
+  border-color: var(--edge-b);
+  border-top-style: dashed;
+}
+.edge-axis-description {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  margin: 0.4rem 0 0.9rem;
+}
+.edge-chart-row {
+  display: grid;
+  grid-template-columns: 2.3rem minmax(0, 1fr);
+}
+.edge-y-axis {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  height: 170px;
+  position: relative;
+}
+.edge-y-axis span {
+  line-height: 1;
+  position: absolute;
+  right: 0.65rem;
+  top: 0;
+  transform: translateY(-50%);
+}
+.edge-y-axis span:nth-child(2) {
+  top: 50%;
+}
+.edge-y-axis span:nth-child(3) {
+  top: 100%;
+}
+.edge-chart-row svg {
+  cursor: crosshair;
+  display: block;
+  height: 170px;
+  overflow: visible;
+  touch-action: pan-y;
+  width: 100%;
+}
+.edge-chart-row path,
+.edge-chart-row line,
+.edge-chart-row circle {
+  vector-effect: non-scaling-stroke;
+}
+.edge-chart-guides {
+  opacity: 0.2;
+  stroke: var(--global-text-color);
+  stroke-width: 1;
+}
+.edge-line-a,
+.edge-line-b,
+.edge-line-product {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+.edge-line-a {
+  stroke: var(--edge-a);
+}
+.edge-line-b {
+  stroke: var(--edge-b);
+  stroke-dasharray: 5 4;
+}
+.edge-product-positive {
+  stop-color: var(--edge-positive);
+}
+.edge-product-negative {
+  stop-color: var(--edge-negative);
+}
+.edge-chart-row [data-cursor] {
+  opacity: 0.65;
+  stroke: var(--global-text-color);
+  stroke-width: 1;
+}
+.edge-chart-row [data-mean] {
+  opacity: 0.65;
+  stroke: var(--global-text-color);
+  stroke-dasharray: 5 5;
+  stroke-width: 1.2;
+}
+.edge-chart-row circle {
+  fill: var(--global-bg-color);
+  stroke-width: 2;
+}
+.edge-dot-a {
+  stroke: var(--edge-a);
+}
+.edge-dot-b {
+  stroke: var(--edge-b);
+}
+.edge-dot-product {
+  stroke: var(--global-text-color);
+}
+.edge-time-axis {
+  display: flex;
+  font-size: 0.75rem;
+  justify-content: space-between;
+  margin: 0.65rem 0 0 2.3rem;
+}
+.edge-chart-note {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  margin: 0.65rem 0 0 2.3rem;
+}
+.edge-time-controls {
+  border-top: 1px solid var(--global-divider-color);
+  padding-top: 1rem;
+}
+.edge-time-label {
+  align-items: center;
+  display: flex;
+  font-size: 0.9rem;
+  justify-content: space-between;
+}
+.edge-time-label label {
+  margin: 0;
+}
+.edge-time-label span {
+  font-variant-numeric: tabular-nums;
+}
+.edge-time-controls input {
+  accent-color: var(--global-theme-color);
+  cursor: pointer;
+  display: block;
+  height: 44px;
+  margin: 0;
+  width: 100%;
+}
+.edge-time-controls p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin: 0 0 1rem;
+}
+.edge-point-values {
+  border-top: 1px solid var(--global-divider-color);
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding-top: 1rem;
+}
+.edge-point-values dt {
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.edge-point-values dd {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0.25rem 0 0;
+}
+.edge-point-description {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0.75rem 0 0;
+}
+@media (max-width: 640px) {
+  .edge-explainer {
+    padding: 1rem;
+  }
+  .edge-example-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .edge-preset-buttons button {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.65rem;
+  }
+  .edge-correlation-summary {
+    align-items: center;
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+  .edge-correlation-summary output {
+    font-size: 1.65rem;
+  }
+}

@@ -18,6 +18,9 @@ Built with [Jekyll](https://jekyllrb.com/) using the [al-folio](https://github.c
 - News: [`_news/`](_news/)
 - Code & data catalog: [`_data/resources.yml`](_data/resources.yml); page layout in [`_pages/code-data.md`](_pages/code-data.md). The former `/repositories/` address redirects to `/code-data/`.
 - Co-authors: [`_data/coauthors.yml`](_data/coauthors.yml)
+- Interactive edge time series explainer: [`_pages/edge-time-series.md`](_pages/edge-time-series.md), [`assets/js/edge-time-series.js`](assets/js/edge-time-series.js), and [`assets/css/edge-time-series.css`](assets/css/edge-time-series.css). Run `node test/edge_time_series.js` to check the calculations and the 50 KiB combined JavaScript/CSS budget. Its script and styles load only on the explainer page; the initial worked example also renders without JavaScript.
+
+MathJax is disabled in `_config.yml` because the current published content uses plain text and SVG for mathematical notation. Enable `enable_math` when adding TeX equations that require it; the installed math plugin's loader is controlled by this site-wide setting.
 
 ## Static Assets
 
@@ -64,7 +67,7 @@ After an intentional visual change, add `-- --update-snapshots` to `npm run test
 
 On an institutional network, the local browser image may also need that network's trusted CA installed to load CDN scripts and fonts. Resolve certificate errors before generating references; the font check rejects fallback-font screenshots.
 
-The **Lighthouse reports** workflow audits the published home, publications, coauthors and CV pages on mobile and desktop after a successful production deployment. It can also run manually from Actions. Scores are advisory; failed audits fail the job. HTML and JSON reports are downloadable artifacts, with no report commits or extra write token required.
+The **Lighthouse reports** workflow audits the published home, publications, coauthors, CV and interactive explainer pages on mobile and desktop after a successful production deployment. It can also run manually from Actions. Scores are advisory; failed audits fail the job. HTML and JSON reports are downloadable artifacts, with no report commits or extra write token required.
 
 ## Notes
 

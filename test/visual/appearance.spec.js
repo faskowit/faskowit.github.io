@@ -7,6 +7,7 @@ const routes = [
   { path: "/projects/", id: "projects" },
   { path: "/publications/", id: "publications", fullPage: false },
   { path: "/code-data/", id: "code-data" },
+  { path: "/explore/edge-time-series/", id: "edge-time-series" },
 ];
 
 // Reference images are generated in the same pinned Linux container as CI.

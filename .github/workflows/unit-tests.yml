@@ -74,6 +74,9 @@ jobs:
       - name: Check publication preview build wiring
         run: bundle exec ruby test/publication_previews.rb
 
+      - name: Check edge time series mathematics and asset budget
+        run: node test/edge_time_series.js
+
       - name: Install build prerequisites 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick

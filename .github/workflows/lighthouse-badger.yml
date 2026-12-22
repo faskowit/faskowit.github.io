@@ -48,10 +48,12 @@ jobs:
           if [ "$LIGHTHOUSE_PROFILE" = desktop ]; then
             profile_flags+=(--preset=desktop)
           fi
-          for page in home publications coauthors cv; do
+          for page in home publications coauthors cv edge-time-series; do
             route="/$page/"
             if [ "$page" = home ]; then
               route=/
+            elif [ "$page" = edge-time-series ]; then
+              route=/explore/edge-time-series/
             fi
             url="https://faskowit.github.io$route"
             curl --fail --silent --show-error --retry 5 --retry-delay 5 --retry-all-errors --output /dev/null "$url"
@@ -71,7 +73,7 @@ jobs:
           const fs = require("node:fs");
           const path = require("node:path");
           const files = fs.readdirSync("lighthouse-reports").filter((file) => file.endsWith(".json"));
-          if (files.length !== 4) throw new Error("Expected four Lighthouse JSON reports.");
+          if (files.length !== 5) throw new Error("Expected five Lighthouse JSON reports.");
           const rows = [
             `### Lighthouse: ${process.env.LIGHTHOUSE_PROFILE}`,
             "",
