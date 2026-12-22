@@ -23,7 +23,7 @@ const corePages = [
   { path: "/projects/mesoscale-architecture/", heading: "mesoscale architecture", content: "weighted stochastic block models" },
   { path: "/projects/comparative-connectomics/", heading: "comparative connectomics", content: "201 animals from 103 species" },
   { path: "/projects/naturalistic-cognition/", heading: "brain networks during naturalistic experience", content: "movie" },
-  { path: "/repositories/", heading: "repositories", content: "GitHub Repositories" },
+  { path: "/code-data/", heading: "code & data", content: "Edge-centric demo" },
   { path: "/cv/", heading: "CV", content: "Download the current CV (PDF)" },
   { path: "/coauthors/", heading: "coauthors", content: "my bibliography" },
 ];
@@ -59,6 +59,33 @@ test("notes links open the site's published articles", async ({ page }) => {
     await expect(page.getByRole("main")).toContainText(post.content);
     await openPage(page, "/notes/");
   }
+});
+
+test("code and data resources preserve old links and support section navigation", async ({ page }) => {
+  await preparePage(page);
+  await page.goto("/repositories/", { waitUntil: "load" });
+  await expect(page).toHaveURL(/\/code-data\/$/);
+  await expect(page.getByRole("main").getByRole("heading", { name: "code & data", level: 1, exact: true })).toBeVisible();
+
+  const catalog = page.locator(".resource-catalog");
+  const demo = catalog.locator("#resource-edge-centric-demo");
+  await expect(demo.locator(".resource-start")).toHaveAttribute(
+    "href",
+    /^https:\/\/github\.com\/brain-networks\/edge-centric_demo\/blob\/[^/]+\/example_code\.m$/
+  );
+  const events = catalog.locator("#resource-edgeevents");
+  await expect(events.locator(".resource-start")).toHaveAttribute("href", /^https:\/\/github\.com\/nimh-sfim\/edgeevents(?:\/|$)/);
+  await expect(catalog.locator("#resource-multi-atlas-tt")).toContainText(/dormant|legacy/i);
+
+  const dataLink = catalog.locator('a[href="#data"]');
+  await expect(dataLink).toHaveCount(1);
+  await dataLink.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/code-data\/#data$/);
+  await expect(catalog.locator("#data")).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "Resource cards and links should fit the viewport").toBe(
+    true
+  );
 });
 
 test("publication search filters entries, handles no matches, and clears", async ({ page }) => {
@@ -138,7 +165,7 @@ test("mobile navigation opens, closes, and links to real pages", async ({ page }
     ["publications", "/publications/"],
     ["coauthors", "/coauthors/"],
     ["projects", "/projects/"],
-    ["repositories", "/repositories/"],
+    ["code & data", "/code-data/"],
     ["CV", "/cv/"],
   ]) {
     const link = menu.getByRole("link", { name: new RegExp(`^${name}(?:\\s*\\(current\\))?$`, "i") });

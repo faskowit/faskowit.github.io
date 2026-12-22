@@ -1,0 +1,283 @@
+# Website-owned catalog. Evidence links support editorial review and are not
+# substitutes for each resource's documentation, attribution or reuse terms.
+sections:
+  - id: learn
+    title: Learn edge-centric analysis
+    navigation_title: Learn the methods
+    description: Start with small examples of how regional signals become edge time series and overlapping communities.
+    resources:
+      - id: edge-centric-demo
+        title: Edge-centric demo
+        kind: Demo
+        summary: Work through edge time series, edge functional connectivity, community overlap and example visualizations.
+        environment: MATLAB
+        input: Included example regional time series and system labels.
+        output: Edge communities, overlap entropy, community similarity and plots.
+        credit: Demo accompanying Faskowitz, Zamani Esfahlani, Jo, Sporns and Betzel (2020).
+        start_label: Start with the example
+        start_url: https://github.com/brain-networks/edge-centric_demo/blob/main/example_code.m
+        links:
+          - label: Code and overview
+            url: https://github.com/brain-networks/edge-centric_demo
+          - label: Paper
+            url: https://doi.org/10.1038/s41593-020-00719-y
+          - label: Overlapping brain systems
+            url: /projects/overlapping-brain-systems/
+            internal: true
+        evidence:
+          - https://github.com/brain-networks/edge-centric_demo/blob/main/README.md
+          - https://github.com/brain-networks/edge-centric_demo/blob/main/example_code.m
+        reviewed: "2026-12-21"
+
+      - id: edge-ts
+        title: edge-ts
+        kind: Demo
+        summary: Explore the connection between edge time series, high-amplitude frames and estimates of functional connectivity.
+        environment: MATLAB
+        input: Parcellated fMRI BOLD time series.
+        output: Edge time series, co-fluctuation amplitude and frame-selected connectivity patterns.
+        credit: Shared through the brain-networks organization.
+        start_label: Explore the example code
+        start_url: https://github.com/brain-networks/edge-ts
+        links:
+          - label: Overview
+            url: https://github.com/brain-networks/edge-ts#readme
+          - label: Connectivity through time
+            url: /projects/dynamic-functional-connectivity/
+            internal: true
+        evidence:
+          - https://github.com/brain-networks/edge-ts/blob/master/README.md
+        reviewed: "2026-12-21"
+
+  - id: analyze
+    title: Run an analysis
+    navigation_title: Analysis tools
+    description: Tools and workflows for preparing regional signals and investigating network organization.
+    resources:
+      - id: edgeevents
+        title: edgeevents
+        kind: Paper code
+        summary: Measure when individual connections show high-amplitude co-fluctuations and how long those events last.
+        environment: MATLAB
+        input: Regional fMRI time series and derived edge co-fluctuations.
+        output: Event counts, durations and their organization across connections.
+        credit: Code by Joshua Faskowitz, shared through NIMH SFIM.
+        start_label: Explore the analysis scripts
+        start_url: https://github.com/nimh-sfim/edgeevents/tree/main/src/scripts
+        links:
+          - label: Functions
+            url: https://github.com/nimh-sfim/edgeevents/tree/main/src/func
+          - label: Overview
+            url: https://github.com/nimh-sfim/edgeevents#readme
+          - label: Paper
+            url: https://doi.org/10.1162/IMAG.a.1126
+          - label: Connectivity through time
+            url: /projects/dynamic-functional-connectivity/
+            internal: true
+        evidence:
+          - https://github.com/nimh-sfim/edgeevents/blob/main/README.md
+          - https://github.com/nimh-sfim/edgeevents/blob/main/AUTHORS.md
+        reviewed: "2026-12-21"
+
+      - id: blockmodel-tools
+        title: blockmodelTools
+        kind: Tool
+        summary: Use supporting functions to work with weighted stochastic block models and examine community structure beyond dense modules.
+        environment: MATLAB; separate WSBM package required.
+        input: Brain-network matrices and fitted block models.
+        output: Helpers for analyzing and comparing block-model community structure.
+        credit: Joshua Faskowitz's supporting toolbox for the external WSBM package.
+        status: Beta
+        status_note: The repository describes these helpers as beta; the underlying WSBM package is a separate dependency.
+        start_label: Read the toolbox overview
+        start_url: https://github.com/faskowit/blockmodelTools#readme
+        links:
+          - label: Code
+            url: https://github.com/faskowit/blockmodelTools
+          - label: Lifespan paper
+            url: https://doi.org/10.1038/s41598-018-31202-1
+          - label: Mesoscale architecture
+            url: /projects/mesoscale-architecture/
+            internal: true
+        evidence:
+          - https://github.com/faskowit/blockmodelTools/blob/master/README.md
+        reviewed: "2026-12-21"
+
+      - id: fmri-timeseries
+        title: fMRI Timeseries Extraction
+        kind: Tool
+        summary: Nuisance-regress preprocessed fMRI data and extract the mean BOLD time series for each parcel.
+        environment: brainlife.io, or Singularity/Apptainer; Nilearn.
+        input: fMRIPrep BOLD data, confounds, brain mask and an aligned volumetric parcellation.
+        output: Nuisance-regressed BOLD data and regional time series.
+        credit: App by Joshua Faskowitz, built on Nilearn and fMRIPrep.
+        status: Branch 0.1.6
+        status_note: This entry points to Timeseries Extraction (brainlife app 369). The older connectivity-matrix app is linked separately in the repository.
+        start_label: Run on brainlife.io
+        start_url: https://doi.org/10.25663/brainlife.app.369
+        links:
+          - label: Running instructions
+            url: https://github.com/faskowit/app-fmri-2-mat#running-the-app
+          - label: Branch 0.1.6 code
+            url: https://github.com/faskowit/app-fmri-2-mat/tree/0.1.6
+          - label: brainlife.io paper
+            url: https://doi.org/10.1038/s41592-024-02237-2
+        evidence:
+          - https://github.com/faskowit/app-fmri-2-mat/blob/HEAD/README.md
+          - https://github.com/faskowit/app-fmri-2-mat/blob/0.1.6/README.md
+        reviewed: "2026-12-21"
+
+  - id: reproduce
+    title: Reproduce published work
+    navigation_title: Paper code
+    description: Study-specific scripts connect the methods to the analyses and figures in particular papers.
+    resources:
+      - id: lifespan-wsbm-code
+        title: Lifespan WSBM analyses
+        kind: Paper code
+        summary: Follow the processing and analyses behind the study of weighted stochastic block models across the human lifespan.
+        environment: MATLAB 2016a; external analysis libraries.
+        input: Released human structural connectivity matrices and associated metadata.
+        output: Block-model analyses and figures for the lifespan study.
+        credit: Analysis code accompanying Faskowitz, Yan, Zuo and Sporns (2018).
+        status_note: Written and run with MATLAB 2016a; external libraries are not bundled. For reusable helpers, see blockmodelTools above.
+        start_label: Read the analysis overview
+        start_url: https://github.com/faskowit/Faskowitz2018wsbmLifeSpan#readme
+        links:
+          - label: Code
+            url: https://github.com/faskowit/Faskowitz2018wsbmLifeSpan
+          - label: Data and usage notes
+            url: https://doi.org/10.6084/m9.figshare.6983018
+          - label: Paper
+            url: https://doi.org/10.1038/s41598-018-31202-1
+          - label: Mesoscale architecture
+            url: /projects/mesoscale-architecture/
+            internal: true
+        evidence:
+          - https://github.com/faskowit/Faskowitz2018wsbmLifeSpan/blob/master/README.md
+        reviewed: "2026-12-21"
+
+      - id: mammalian-connectome-code
+        title: Mammalian network comparisons
+        kind: Paper code
+        summary: Compare connectome organization across mammalian species and relate network distances to taxonomy and phylogeny.
+        environment: MATLAB
+        input: MaMI-derived mammalian connectivity matrices and phylogenetic information.
+        output: Network-distance comparisons, analyses and visualizations for the comparative study.
+        credit: Code by Joshua Faskowitz for the collaborative mammalian connectome study.
+        start_label: Explore the study code
+        start_url: https://github.com/faskowit/faskowitz2022mammals
+        links:
+          - label: Overview
+            url: https://github.com/faskowit/faskowitz2022mammals#readme
+          - label: Paper
+            url: https://doi.org/10.3389/fnins.2022.1044372
+          - label: Comparative connectomics
+            url: /projects/comparative-connectomics/
+            internal: true
+        evidence:
+          - https://github.com/faskowit/faskowitz2022mammals/blob/main/README.md
+          - https://github.com/faskowit/faskowitz2022mammals/blob/main/AUTHORS.md
+        reviewed: "2026-12-21"
+
+  - id: data
+    title: Find and download data
+    navigation_title: Find data
+    description: Explore a directory of shared networks and releases accompanying our published work.
+    resources:
+      - id: network-data-directory
+        title: Brain networks across the web
+        kind: Directory
+        summary: Find human and nonhuman brain networks, regional time series, parcellations and related resources.
+        environment: Web directory; formats vary by source.
+        input: A species, measurement type or analysis question to explore.
+        output: Links to datasets, documentation and original publications.
+        credit: Directory curated by Joshua Faskowitz and contributors; datasets provided by the linked research teams.
+        status_note: Each linked source has its own access conditions, citation guidance and reuse terms.
+        start_label: Browse the directory
+        start_url: https://github.com/faskowit/brain-networks-across-the-web
+        links:
+          - label: Directory overview
+            url: https://github.com/faskowit/brain-networks-across-the-web#readme
+        evidence:
+          - https://github.com/faskowit/brain-networks-across-the-web/blob/HEAD/README.md
+        reviewed: "2026-12-21"
+
+      - id: lifespan-connectivity-data
+        title: Lifespan structural connectivity data
+        kind: Dataset
+        summary: Download the derived structural connectivity matrices and region metadata released with the lifespan WSBM paper.
+        environment: MATLAB data in a compressed archive.
+        input: No starting dataset needed; download the released matrices.
+        output: Connectivity count and length matrices, region labels, coordinates and volumes.
+        credit: Data release by Joshua Faskowitz, accompanying Faskowitz et al. (2018).
+        status_note: Read the archive's matrix and label alignment instructions before analysis; some rows and columns need to be removed.
+        start_label: View data and usage notes
+        start_url: https://figshare.com/articles/dataset/Faskowitz2018wsbmLifeSpan_data/6983018
+        links:
+          - label: Dataset DOI
+            url: https://doi.org/10.6084/m9.figshare.6983018
+          - label: Analysis code
+            url: https://github.com/faskowit/Faskowitz2018wsbmLifeSpan
+          - label: Paper
+            url: https://doi.org/10.1038/s41598-018-31202-1
+          - label: Mesoscale architecture
+            url: /projects/mesoscale-architecture/
+            internal: true
+        evidence:
+          - https://figshare.com/articles/dataset/Faskowitz2018wsbmLifeSpan_data/6983018
+          - https://api.figshare.com/v2/articles/6983018
+        reviewed: "2026-12-21"
+
+      - id: mammalian-brain-volume-data
+        title: Mammalian brain-volume code and data
+        kind: Paper code
+        summary: Explore the archived code and data for the study relating mammalian brain volume to connectome topology.
+        environment: MATLAB; BCT and georand dependencies.
+        input: MaMI-derived connectomes and associated brain-volume data.
+        output: Analyses of modular organization, spatial embedding and network communication.
+        credit: Release by Maria Grazia Puxeddu, accompanying Puxeddu and colleagues (2024).
+        status: Archived release v1.0
+        status_note: This versioned software archive includes code and data for the collaborative paper; it is not a raw MRI dataset.
+        start_label: View the archived release
+        start_url: https://doi.org/10.5281/zenodo.10372945
+        links:
+          - label: Versioned code
+            url: https://github.com/mariagraziaP/network_modularity_mammalian_connectome/tree/v1.0
+          - label: Paper
+            url: https://doi.org/10.1371/journal.pbio.3002489
+          - label: Comparative connectomics
+            url: /projects/comparative-connectomics/
+            internal: true
+        evidence:
+          - https://zenodo.org/records/10372945
+          - https://zenodo.org/api/records/10372945
+          - https://github.com/mariagraziaP/network_modularity_mammalian_connectome/blob/v1.0/README.md
+        reviewed: "2026-12-21"
+
+  - id: earlier
+    title: Earlier tools
+    description: Older software remains available with its original documentation and compatibility notes.
+    resources:
+      - id: multi-atlas-tt
+        title: multiAtlasTT
+        kind: Legacy tool
+        summary: Transfer cortical atlases from FreeSurfer's fsaverage space to individual subjects' surfaces and anatomical volumes.
+        environment: Unix shell, FreeSurfer, FSL and Python with NiBabel.
+        input: A completed FreeSurfer recon-all directory and a supported surface atlas.
+        output: Subject-space parcellations, label lookup tables and remapping information.
+        credit: Joshua Faskowitz; label-transfer scripts include adaptations from CJNeuroLab.
+        status: Dormant
+        status_note: Development is dormant. Compatibility with newer FSL and FreeSurfer versions has not been verified; inspect the resulting parcellations carefully.
+        start_label: Read the legacy tool's notes
+        start_url: https://github.com/faskowit/multiAtlasTT#readme
+        links:
+          - label: Code
+            url: https://github.com/faskowit/multiAtlasTT
+          - label: maTT2 example
+            url: https://github.com/faskowit/multiAtlasTT/blob/master/example_run_maTT2.sh
+          - label: Cite this tool
+            url: https://doi.org/10.5281/zenodo.4459737
+        evidence:
+          - https://github.com/faskowit/multiAtlasTT/blob/master/README.md
+        reviewed: "2026-12-21"

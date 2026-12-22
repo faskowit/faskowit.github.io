@@ -6,7 +6,7 @@ const routes = [
   { path: "/notes/", id: "notes" },
   { path: "/projects/", id: "projects" },
   { path: "/publications/", id: "publications", fullPage: false },
-  { path: "/repositories/", id: "repositories" },
+  { path: "/code-data/", id: "code-data" },
 ];
 
 // Reference images are generated in the same pinned Linux container as CI.

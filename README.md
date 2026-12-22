@@ -16,7 +16,7 @@ Built with [Jekyll](https://jekyllrb.com/) using the [al-folio](https://github.c
 - Project figure sources and reuse records: [`_data/project_figures.yml`](_data/project_figures.yml)
 - Notes: [`_posts/`](_posts/)
 - News: [`_news/`](_news/)
-- Repository cards: [`_data/repositories.yml`](_data/repositories.yml)
+- Code & data catalog: [`_data/resources.yml`](_data/resources.yml); page layout in [`_pages/code-data.md`](_pages/code-data.md). The former `/repositories/` address redirects to `/code-data/`.
 - Co-authors: [`_data/coauthors.yml`](_data/coauthors.yml)
 
 ## Static Assets
