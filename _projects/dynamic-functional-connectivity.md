@@ -32,6 +32,6 @@ I led this work with Peter Bandettini and Javier González-Castillo in the Secti
 - **Paper:** [Mapping high-amplitude fMRI edge time series events across space and time](https://doi.org/10.1162/IMAG.a.1126).
 - **Code:** [edgeevents](https://github.com/nimh-sfim/edgeevents), with analysis scripts and functions; [edge-ts](https://github.com/brain-networks/edge-ts), for introductory edge time series tools.
 
-Futher questions I want to pursue concern the relationship between these temporal features and [ongoing cognition]({{ '/projects/naturalistic-cognition/' | relative_url }}). How do they change with what a person is experiencing? The same edge time series also support my work on [overlapping brain systems]({{ '/projects/overlapping-brain-systems/' | relative_url }}), where I focus on the relationships among connections across the cortex.
+Further questions I want to pursue concern the relationship between these temporal features and [ongoing cognition]({{ '/projects/naturalistic-cognition/' | relative_url }}). How do they change with what a person is experiencing? The same edge time series also support my work on [overlapping brain systems]({{ '/projects/overlapping-brain-systems/' | relative_url }}), where I focus on the relationships among connections across the cortex.
 
 <link rel="stylesheet" href="{{ '/assets/css/research-projects.css' | relative_url }}">

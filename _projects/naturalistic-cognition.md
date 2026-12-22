@@ -29,7 +29,7 @@ In a [later collaboration on novelty](https://doi.org/10.1093/cercor/bhag025), w
 
 I want to extend this work toward **attention and cognitive control during ongoing experience**. Which network changes accompany shifts in engagement? How do arousal, familiarity, and a person's goals relate to the patterns we measure?
 
-One future direction I'm especially interested in is the acute experience of interacting with **digital media** (like short for video content). As I discuss in my [research statement]({{ '/notes/2026/hire-me/' | relative_url }}), I would like to study what happens while people engage with media: the dynamics of attention, reward, arousal, and time perception as someone scrolls.
+One future direction I'm especially interested in is the acute experience of interacting with **digital media** (like short-form video content). As I discuss in my [job-market post]({{ '/notes/2026/hire-me/' | relative_url }}), I would like to study what happens while people engage with media: the dynamics of attention, reward, arousal, and time perception as someone scrolls.
 
 My work on [the timing of functional connectivity]({{ '/projects/dynamic-functional-connectivity/' | relative_url }}) and [overlapping brain systems]({{ '/projects/overlapping-brain-systems/' | relative_url }}) provides methods and concepts for pursuing these questions. I want to link those descriptions to observable experience while keeping their interpretation grounded in what fMRI can measure.
 

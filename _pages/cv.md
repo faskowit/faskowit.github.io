@@ -7,7 +7,7 @@ nav_order: 5
 description: Download my current curriculum vitae.
 ---
 
-My CV is generated from my [separate github](https://github.com/faskowit/mycv_rendercv) repository and updated during site deployments.
+My CV is generated from a [separate GitHub repository](https://github.com/faskowit/mycv_rendercv) and updated during site deployments.
 
 <p>
   <a href="{{ '/assets/pdf/Joshua_Faskowitz_CV.pdf' | relative_url }}" target="_blank" rel="noopener">

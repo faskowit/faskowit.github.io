@@ -5,9 +5,28 @@
   width: 100%;
 }
 
+.publications h2.bibliography {
+  color: var(--global-text-color-light);
+}
+
+.publications ol.bibliography li .author > span.more-authors {
+  color: var(--global-text-color);
+}
+
 .publication-preview-credit {
   display: block;
   font-size: 0.75rem;
   line-height: 1.45;
   margin-top: 0.35rem;
+}
+
+.publication-search-label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+#bibsearch:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
 }
