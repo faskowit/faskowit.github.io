@@ -66,6 +66,13 @@ npm ci
 bundle exec jekyll build
 ```
 
+The comments and Distill integration checks use dedicated Markdown fixtures under
+`test/fixtures/`, rendered with the site's real layouts and plugins. Run them with
+`bash test/integration_comments.sh` and `bash test/integration_distill.sh`. Their
+scripts explicitly load `test/support/integration_fixtures.rb` and provide test-only
+comment settings, so removing demo posts or changing blog permalinks does not break
+the checks. The existing `test/` exclusion keeps these fixtures out of normal builds.
+
 If your change touches visual tests, install Playwright browsers once and run:
 
 ```bash

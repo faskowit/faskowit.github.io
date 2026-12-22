@@ -11,6 +11,9 @@ cleanup() {
 trap cleanup EXIT
 
 cat >"${tmp_override}" <<'YAML'
+integration_fixture: distill
+imagemagick:
+  enabled: false
 giscus:
   repo: alshedivat/al-folio
   repo_id: R_kgDOExample
@@ -18,12 +21,13 @@ giscus:
   category_id: DIC_kwDOExample
 YAML
 
-bundle exec jekyll build --config "_config.yml,${tmp_override}" -d "${tmp_site}" >/dev/null
+bundle exec jekyll build --plugins "_plugins,test/support" \
+  --config "_config.yml,${tmp_override}" -d "${tmp_site}" >/dev/null
 
-distill_page="${tmp_site}/blog/2021/distill/index.html"
+distill_page="${tmp_site}/__integration__/distill/index.html"
 
 if [ ! -f "${distill_page}" ]; then
-  echo "distill page was not generated at ${distill_page}" >&2
+  echo "distill fixture was not generated at ${distill_page}" >&2
   exit 1
 fi
 
